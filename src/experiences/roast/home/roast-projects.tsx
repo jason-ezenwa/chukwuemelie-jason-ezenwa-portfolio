@@ -123,7 +123,7 @@ function RoastProjectCard({ project }: { project: RoastProject }) {
           )}>
           {urls.live && (
             <RoastTextLink href={urls.live} external>
-              Live site
+              Live
             </RoastTextLink>
           )}
           {urls.repo && (
