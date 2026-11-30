@@ -14,6 +14,7 @@ export function RoastAbout() {
         kicker={ROAST_ABOUT.kicker}
         heading={ROAST_ABOUT.heading}
         headingId="about-h"
+        inset
       />
       <div
         className={cn(

@@ -51,7 +51,12 @@ export default function RoastImpactStories({ asOf }: { asOf: string }) {
 
           <h1
             tabIndex={-1}
-            className={cn("roast-anim-rise-fast", roastStoryTitleClassName)}>
+            className={cn(
+              "roast-anim-rise-fast",
+              roastStoryTitleClassName,
+              // Wider than a single story title so the heading breaks in two
+              "max-w-[24ch]",
+            )}>
             <RoastSplit
               heading={ROAST_IMPACT.heading}
               thinClassName={roastStoryThinClassName}
@@ -60,7 +65,7 @@ export default function RoastImpactStories({ asOf }: { asOf: string }) {
           <p
             className={cn(
               // Size and spacing
-              "mt-6 max-w-[52ch]",
+              "mt-6 max-w-[70ch]",
               // Text
               "text-[1.1rem] text-roast-ink-2",
             )}>

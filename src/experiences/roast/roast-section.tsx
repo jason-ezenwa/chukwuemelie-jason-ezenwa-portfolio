@@ -70,6 +70,8 @@ interface RoastSectionHeadProps {
   heading: RoastSplitHeading;
   headingId: string;
   lede?: string;
+  /** Offset the heading into the content column, for sections whose body sits there too */
+  inset?: boolean;
 }
 
 export function RoastSectionHead({
@@ -77,16 +79,19 @@ export function RoastSectionHead({
   heading,
   headingId,
   lede,
+  inset,
 }: RoastSectionHeadProps) {
   return (
     <div
       className={cn(
         // Size and spacing
-        "mb-10 gap-3.5 lg:mb-16 lg:gap-x-10 lg:gap-y-0",
+        "mb-10 gap-3.5 lg:mb-16",
         // Layout
-        "grid lg:grid-cols-[minmax(0,3fr)_minmax(0,9fr)]",
+        inset
+          ? "grid lg:grid-cols-[minmax(0,3fr)_minmax(0,9fr)] lg:gap-x-10 lg:gap-y-0"
+          : "flex flex-col",
       )}>
-      <RoastKicker className="lg:pt-[.9rem]">{kicker}</RoastKicker>
+      <RoastKicker className={cn(inset && "lg:pt-[.9rem]")}>{kicker}</RoastKicker>
       <h2
         id={headingId}
         className={cn(
@@ -101,9 +106,10 @@ export function RoastSectionHead({
         <p
           className={cn(
             // Size and spacing
-            "max-w-[52ch] lg:col-start-2",
+            "max-w-[70ch]",
             // Text
             "text-[1.1rem] text-roast-ink-2",
+            inset && "lg:col-start-2",
           )}>
           {lede}
         </p>
