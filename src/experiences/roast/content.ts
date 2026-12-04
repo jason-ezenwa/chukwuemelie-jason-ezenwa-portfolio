@@ -268,7 +268,7 @@ export const ROAST_PROJECTS = {
       image: "/images/quarry-dashboard.jpeg",
       alt: "Quarry showing a tailored resume for a Vercel role beside a chat with the agent, with fit report, cover letter and interviews tabs",
       description:
-        "Quarry helps you manage and tailor your job applications, then helps you practise for interviews. It’s powered by an AI agent called Wren. I designed and built Quarry end to end.",
+        "Quarry manages and tailors your job applications, then helps you practise for interviews. It’s powered by an AI agent called Wren. I designed and built Quarry end to end.",
       stack: "TypeScript · NestJS · React · AI",
       featured: true,
     },
