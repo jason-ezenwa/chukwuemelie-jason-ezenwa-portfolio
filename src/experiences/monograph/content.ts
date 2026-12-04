@@ -166,7 +166,7 @@ const PROJECT_ITEMS = [
     plate: "Pl. A — AI / Careers",
     name: "Quarry",
     blurb:
-      "Quarry helps you manage and tailor your job applications, then helps you practise for interviews. It’s powered by an AI agent called Wren. I designed and built Quarry end to end.",
+      "Quarry manages and tailors your job applications, then helps you practise for interviews. It’s powered by an AI agent called Wren. I designed and built Quarry end to end.",
     tags: "TypeScript / NestJS / React / AI",
     image: {
       src: "/images/quarry-dashboard.jpeg",
