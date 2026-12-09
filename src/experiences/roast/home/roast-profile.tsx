@@ -37,9 +37,8 @@ export default function RoastProfile() {
           // Size and spacing
           "mb-2.5 gap-x-6 gap-y-2",
           // Layout
-          "flex flex-wrap justify-between",
+          "flex flex-wrap justify-end",
         )}>
-        <RoastKicker>{ROAST_PROFILE.kicker}</RoastKicker>
         <RoastKicker
           className={cn(
             // Size and spacing
@@ -163,10 +162,6 @@ export default function RoastProfile() {
           </li>
         ))}
       </ol>
-
-      <figcaption className="mt-3">
-        <RoastKicker as="span">{ROAST_PROFILE.caption}</RoastKicker>
-      </figcaption>
     </figure>
   );
 }

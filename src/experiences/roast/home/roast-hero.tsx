@@ -58,7 +58,7 @@ export default function RoastHero() {
             "text-[clamp(1.3rem,2.6vw,2.1rem)] font-[350] leading-[1.45] text-roast-ink-2",
           )}>
           {ROAST_HERO.lede.before}
-          <em className="italic text-roast-ink">{ROAST_HERO.lede.em}</em>
+          <em className="not-italic text-roast-ink">{ROAST_HERO.lede.em}</em>
           {ROAST_HERO.lede.after}
         </p>
         <div

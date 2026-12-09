@@ -94,13 +94,11 @@ export interface RoastMilestone {
 }
 
 export const ROAST_PROFILE = {
-  kicker: "Fig. 1 — Career roast profile",
   keyLine: "Scope of ownership",
   keyDot: "Milestone",
   title: "Career roast profile, September 2023 to present",
   description:
     "A rising curve with five milestones: Wynk in September 2023, LaborHack in January 2024, Peppermint in April 2024, Fractional Head of Engineering in January 2026, and Scooler AI in May 2026.",
-  caption: "Roast in progress",
   milestones: [
     { event: "Charge", date: "Sep 2023", role: "Wynk — Full Stack Developer", x: 80, y: 300, labelX: 100, labelY: 296, anchor: "start" },
     { event: "Dry end", date: "Jan 2024", role: "LaborHack — Software Engineer", x: 200, y: 225, labelX: 218, labelY: 244, anchor: "start" },
@@ -115,7 +113,6 @@ export const ROAST_PROFILE = {
 // ---------------------------------------------------------------------------
 
 export const ROAST_ABOUT = {
-  kicker: "About",
   heading: { strong: "The roaster,", thin: "behind every lot." } satisfies RoastSplitHeading,
   paragraphs: [
     "I am a Full Stack Engineer with 3+ years of experience building reliable and revenue-generating products across B2B and B2C domains. I specialize in TypeScript, React, and Node.js, with experience spanning system design, DevOps, and data analytics.",
@@ -133,7 +130,6 @@ export const ROAST_ABOUT = {
 // ---------------------------------------------------------------------------
 
 export const ROAST_YIELD = {
-  kicker: "Yield",
   heading: { strong: "What came", thin: "out of the roaster." } satisfies RoastSplitHeading,
   items: [
     { num: "156", sup: "%", what: "user growth in 12 days after the redesign & marketing", kicker: "Scooler AI" },
@@ -230,7 +226,6 @@ export const ROAST_STACK = {
 // ---------------------------------------------------------------------------
 
 export const ROAST_IMPACT = {
-  kicker: "Impact stories",
   heading: { strong: "Roasted in production,", thin: "labelled honestly." } satisfies RoastSplitHeading,
   lede: "Each role, read like a bag label: where it came from, how it was processed, how long it roasted, and what it yielded.",
   readStory: "Read the story",
@@ -243,7 +238,7 @@ export const ROAST_IMPACT = {
 export interface RoastProject {
   id: ProjectId;
   name: string;
-  kicker: string;
+  category: string;
   figure: string;
   figureNote: string;
   image: string;
@@ -256,13 +251,12 @@ export interface RoastProject {
 }
 
 export const ROAST_PROJECTS = {
-  kicker: "Projects",
   heading: { strong: "Single origin,", thin: "built end to end." } satisfies RoastSplitHeading,
   items: [
     {
       id: "quarry",
       name: "Quarry",
-      kicker: "Single origin · AI",
+      category: "AI",
       figure: "Fig. 2 — Quarry",
       figureNote: "Dashboard",
       image: "/images/quarry-dashboard.jpeg",
@@ -275,7 +269,7 @@ export const ROAST_PROJECTS = {
     {
       id: "paprwrk",
       name: "PaprWrk",
-      kicker: "Single origin · Logistics",
+      category: "Logistics",
       figure: "Fig. 3 — PaprWrk",
       figureNote: "Paperwork",
       image: "/images/paprwrk-dashboard.jpeg",
@@ -287,7 +281,7 @@ export const ROAST_PROJECTS = {
     {
       id: "slack-hop",
       name: "slack-hop",
-      kicker: "Single origin · Dev tools",
+      category: "Dev tools",
       figure: "Fig. 4 — slack-hop",
       figureNote: "Terminal",
       image: "/images/slack-hop-demo-poster.jpg",
@@ -300,7 +294,7 @@ export const ROAST_PROJECTS = {
     {
       id: "ezenwa-grotesk",
       name: "Ezenwa Grotesk",
-      kicker: "Single origin · Design engineering",
+      category: "Design engineering",
       figure: "Fig. 5 — Ezenwa Grotesk",
       figureNote: "Specimen",
       image: "/images/ezenwa-grotesk-cover.png",

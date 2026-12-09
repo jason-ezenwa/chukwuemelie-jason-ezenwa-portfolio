@@ -85,7 +85,9 @@ function RoastProjectCard({ project }: { project: RoastProject }) {
       <div
         data-specimen={specimen.on ? "on" : undefined}
         className={cn("mt-5", project.featured && "lg:mt-0 lg:pb-9")}>
-        <RoastKicker>{project.kicker}</RoastKicker>
+        <RoastKicker className="normal-case tracking-[.04em]">
+          {project.category}
+        </RoastKicker>
         <h3
           className={cn(
             // Size and spacing
@@ -159,7 +161,6 @@ export default function RoastProjects() {
   return (
     <RoastSection id="projects" labelledBy="projects-h" alt>
       <RoastSectionHead
-        kicker={ROAST_PROJECTS.kicker}
         heading={ROAST_PROJECTS.heading}
         headingId="projects-h"
       />

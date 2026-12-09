@@ -38,7 +38,7 @@ function RoastLotRow({ story }: { story: ImpactStory }) {
           title={story.title}
           className="mt-3"
         />
-        <RoastKicker as="p" className="mt-3">
+        <RoastKicker as="p" className="mt-3 normal-case tracking-[.04em]">
           {lotCard.process}
         </RoastKicker>
       </div>
@@ -65,7 +65,6 @@ export default function RoastImpact() {
   return (
     <RoastSection id="impact" labelledBy="impact-h">
       <RoastSectionHead
-        kicker={ROAST_IMPACT.kicker}
         heading={ROAST_IMPACT.heading}
         headingId="impact-h"
         lede={ROAST_IMPACT.lede}

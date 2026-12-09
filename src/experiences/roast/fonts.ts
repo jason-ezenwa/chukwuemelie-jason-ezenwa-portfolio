@@ -9,7 +9,7 @@ const roastDisplayFont = Bricolage_Grotesque({
 
 const roastBodyFont = Newsreader({
   subsets: ["latin"],
-  style: ["normal", "italic"],
+  style: "normal",
   axes: ["opsz"],
   display: "swap",
   fallback: ["Iowan Old Style", "Georgia", "serif"],
