@@ -11,7 +11,6 @@ export default function RoastStack() {
   return (
     <RoastSection id="stack" labelledBy="stack-h">
       <RoastSectionHead
-        kicker={ROAST_STACK.kicker}
         heading={ROAST_STACK.heading}
         headingId="stack-h"
       />

@@ -159,7 +159,6 @@ export interface RoastMenuGroup {
 }
 
 export const ROAST_STACK = {
-  kicker: "Stack",
   heading: { strong: "On the bar,", thin: "and where it was poured." } satisfies RoastSplitHeading,
   groups: [
     {
@@ -320,7 +319,6 @@ export interface RoastPost {
 }
 
 export const ROAST_WRITING = {
-  kicker: "Writing",
   heading: { strong: "Notes on", thin: "the craft." } satisfies RoastSplitHeading,
   lede: "Essays on product engineering, careers and implementation, published on Stackademic.",
   feature: {

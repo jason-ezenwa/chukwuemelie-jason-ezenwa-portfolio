@@ -15,7 +15,6 @@ export default function RoastWriting() {
   return (
     <RoastSection id="writing" labelledBy="writing-h" alt>
       <RoastSectionHead
-        kicker={ROAST_WRITING.kicker}
         heading={ROAST_WRITING.heading}
         headingId="writing-h"
         lede={ROAST_WRITING.lede}
