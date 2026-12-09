@@ -62,7 +62,7 @@ export default function RoastContact({ asOf }: { asOf: string }) {
               // Size and spacing
               "mt-8 pb-1",
               // Text
-              "font-roast-body text-[clamp(1.25rem,4.6vw,2.6rem)] italic leading-[1.2] [overflow-wrap:anywhere]",
+              "font-roast-body text-[clamp(1.25rem,4.6vw,2.6rem)] leading-[1.2] [overflow-wrap:anywhere]",
               // Border
               "border-b border-roast-accent",
               // Layout

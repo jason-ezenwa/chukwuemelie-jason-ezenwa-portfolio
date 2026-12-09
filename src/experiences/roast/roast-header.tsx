@@ -80,7 +80,7 @@ export default function RoastHeader() {
                 // Size and spacing
                 "mt-1.5",
                 // Text
-                "font-roast-mono text-[.62rem] font-normal uppercase tracking-[.14em] text-roast-muted",
+                "font-roast-mono text-[.62rem] font-normal tracking-[.04em] text-roast-muted",
                 // Layout
                 "block",
               )}>

@@ -66,7 +66,7 @@ export default function RoastWriting() {
                 // Size and spacing
                 "mt-[22px] pl-4",
                 // Text
-                "text-[1.2rem] italic leading-[1.45] text-roast-ink-2",
+                "text-[1.2rem] leading-[1.45] text-roast-ink-2",
                 // Border
                 "border-l border-roast-accent",
               )}>

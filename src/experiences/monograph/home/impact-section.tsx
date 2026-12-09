@@ -76,8 +76,8 @@ function StoryRow({ story }: { story: ImpactStory }) {
           // Layout
           "flex justify-between lg:col-[1/span_2] lg:flex-col lg:justify-start",
         )}>
-        <span>{formatPeriod(story.roles)}</span>
-        <span className="text-mono-mid">{story.stack.join(", ")}</span>
+        <span className="shrink-0 whitespace-nowrap">{formatPeriod(story.roles)}</span>
+        <span className="text-right text-mono-mid lg:text-left">{story.stack.join(", ")}</span>
       </p>
       <h3
         className={cn(

@@ -66,7 +66,7 @@ export function RoastSplit({
 }
 
 interface RoastSectionHeadProps {
-  kicker: string;
+  kicker?: string;
   heading: RoastSplitHeading;
   headingId: string;
   lede?: string;
@@ -86,7 +86,7 @@ export function RoastSectionHead({
         // Layout
         "flex flex-col",
       )}>
-      <RoastKicker>{kicker}</RoastKicker>
+      {kicker && <RoastKicker>{kicker}</RoastKicker>}
       <h2
         id={headingId}
         className={cn(

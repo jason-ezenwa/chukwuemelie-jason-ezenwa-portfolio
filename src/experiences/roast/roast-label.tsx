@@ -103,7 +103,7 @@ export function RoastLabelFoot({
   );
 }
 
-/** Origin (big condensed display) and title (italic serif) of a lot */
+/** Origin (big condensed display) and title (serif) of a lot */
 export function RoastLotName({
   as: Component = "h3",
   id,
@@ -135,7 +135,7 @@ export function RoastLotName({
           // Size and spacing
           "mt-2.5",
           // Text
-          "font-roast-body text-[1.15rem] font-normal italic leading-[1.3] text-roast-ink-2",
+          "font-roast-body text-[1.15rem] font-normal leading-[1.3] text-roast-ink-2",
           // Layout
           "block",
         )}>

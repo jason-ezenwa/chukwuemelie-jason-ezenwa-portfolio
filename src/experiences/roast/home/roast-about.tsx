@@ -11,7 +11,6 @@ export function RoastAbout() {
   return (
     <RoastSection id="about" labelledBy="about-h">
       <RoastSectionHead
-        kicker={ROAST_ABOUT.kicker}
         heading={ROAST_ABOUT.heading}
         headingId="about-h"
       />
@@ -55,7 +54,6 @@ export function RoastYield() {
   return (
     <RoastSection labelledBy="yield-h" alt>
       <RoastSectionHead
-        kicker={ROAST_YIELD.kicker}
         heading={ROAST_YIELD.heading}
         headingId="yield-h"
       />
