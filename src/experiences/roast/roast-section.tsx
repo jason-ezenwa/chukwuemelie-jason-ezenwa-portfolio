@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import type { RoastSplitHeading } from "@/experiences/roast/content";
-import { RoastKicker } from "@/experiences/roast/roast-kicker";
 
 /** Centred page column: 1280px max with 16 / 24 / 40px gutters */
 export const roastWrapClassName = cn(
@@ -66,14 +65,12 @@ export function RoastSplit({
 }
 
 interface RoastSectionHeadProps {
-  kicker?: string;
   heading: RoastSplitHeading;
   headingId: string;
   lede?: string;
 }
 
 export function RoastSectionHead({
-  kicker,
   heading,
   headingId,
   lede,
@@ -86,7 +83,6 @@ export function RoastSectionHead({
         // Layout
         "flex flex-col",
       )}>
-      {kicker && <RoastKicker>{kicker}</RoastKicker>}
       <h2
         id={headingId}
         className={cn(
