@@ -342,7 +342,6 @@ export const ROAST_WRITING = {
 // ---------------------------------------------------------------------------
 
 export const ROAST_CONTACT = {
-  kicker: "Contact",
   heading: { strong: "Let's build", thin: "something worth pouring." } satisfies RoastSplitHeading,
   links: [
     { label: "Resume", note: "Drive ↗", href: RESUME_URL },
@@ -360,10 +359,8 @@ export const ROAST_CONTACT = {
 export const ROAST_STORIES_PAGE = {
   back: "Back to all lots",
   backHref: "/#impact",
-  kicker: "Impact stories",
   indexKicker: "The lots",
   overviewKicker: "Overview",
-  brewKicker: "Key contributions",
   brewHeading: "How it was brewed",
   nextKicker: "Next lot",
   viewLot: "View lot",

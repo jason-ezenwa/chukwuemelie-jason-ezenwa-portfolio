@@ -35,7 +35,6 @@ export default function RoastContact({ asOf }: { asOf: string }) {
           "grid lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:items-end",
         )}>
         <div>
-          <RoastKicker className="mb-5">{ROAST_CONTACT.kicker}</RoastKicker>
           <h2
             id="contact-h"
             className={cn(

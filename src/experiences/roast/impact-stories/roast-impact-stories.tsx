@@ -46,7 +46,6 @@ export default function RoastImpactStories({ asOf }: { asOf: string }) {
               <RoastArrowLeftIcon className={roastBackIconClassName} />
               {ROAST_STORIES_PAGE.back}
             </Link>
-            <RoastKicker>{ROAST_STORIES_PAGE.kicker}</RoastKicker>
           </div>
 
           <h1
