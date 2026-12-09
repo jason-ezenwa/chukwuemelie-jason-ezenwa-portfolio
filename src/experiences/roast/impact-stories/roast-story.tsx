@@ -263,12 +263,9 @@ export default function RoastStory({
         </p>
 
         <section aria-labelledby={brewId}>
-          <RoastKicker>{ROAST_STORIES_PAGE.brewKicker}</RoastKicker>
           <p
             id={brewId}
             className={cn(
-              // Size and spacing
-              "mt-2.5",
               // Text
               "font-roast-display text-[clamp(1.8rem,4vw,2.6rem)] font-bold font-stretch-84% leading-none tracking-[-.025em]",
             )}>
