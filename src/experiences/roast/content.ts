@@ -133,6 +133,7 @@ export const ROAST_YIELD = {
   heading: { strong: "What came", thin: "out of the roaster." } satisfies RoastSplitHeading,
   items: [
     { num: "156", sup: "%", what: "user growth in 12 days after the redesign & marketing", kicker: "Scooler AI" },
+    { num: "10,000", sup: "+", what: "testers onboarded in the first month", kicker: "Peppermint" },
     { num: "50", sup: "x", what: "faster data-intensive operations", kicker: "Peppermint" },
     { num: "₦45m", sup: "+", what: "revenue from systems built", kicker: "LaborHack" },
     { num: "60", sup: "%", what: "more reliable deployments", kicker: "LaborHack" },
@@ -437,6 +438,7 @@ export const ROAST_STORY_FRAMING: { [StoryId in ImpactStoryId]: RoastStoryFramin
       ],
     },
     yield: [
+      { num: "10,000", sup: "+", what: "testers onboarded within the first month", kicker: "Testers' app" },
       { num: "50", sup: "x", what: "faster data-intensive operations", kicker: "Query + caching" },
       { num: "$1,000", sup: "+", what: "organic revenue within 3 months", kicker: "Usability tests" },
       { num: "Kuda", what: "among the clients gathering feedback", kicker: "Adoption" },
@@ -448,6 +450,7 @@ export const ROAST_STORY_FRAMING: { [StoryId in ImpactStoryId]: RoastStoryFramin
     },
     contributions: {
       "product-feedback-application": { kicker: "Core product", metric: "$1,000+", metricCap: "organic revenue in 3 months" },
+      "testers-application-development": { kicker: "Adoption", metric: "10,000+", metricCap: "testers in the first month" },
       "stream-social-listening": { kicker: "AI", metric: "Stream", metricCap: "social listening on X and YouTube" },
       "performance-optimization-and-scaling": { kicker: "Performance", metric: "50x", metricCap: "faster data-intensive operations" },
       "wallet-system-implementation": { kicker: "Payments", metric: "Mints", metricCap: "credit wallet, with Stripe billing" },

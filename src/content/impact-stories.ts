@@ -4,6 +4,7 @@ import {
   LABORHACK_HOMEOWNERS_URL,
   LABORHACK_PORTFOLIO_URL,
   LABORHACK_URL,
+  PEPPERMINT_TESTER_URL,
   PEPPERMINT_URL,
   SCOOLER_URL,
   WYNK_PLAY_STORE_URL,
@@ -142,10 +143,18 @@ const PEPPERMINT = defineStory({
       id: "product-feedback-application",
       title: "Product Feedback Application",
       body: [
-        "Launched a product feedback application built with TypeScript, Next.js and NestJS, enabling data-driven product development for companies (e.g Kuda) and individuals.",
+        "Launched a product feedback application built with TypeScript, Next.js and NestJS, enabling data-driven product development for companies (e.g Kuda) and individuals. This tool is the core part of Peppermint's offerings, enabling more informed product development decisions.",
         "Enabled the company to organically generate $1,000+ in revenue within 3 months by architecting in-app usability tests and surveys, validating early product-market fit.",
       ],
       links: [{ label: "Visit Peppermint", href: PEPPERMINT_URL }],
+    },
+    {
+      id: "testers-application-development",
+      title: "Testers' Application Development",
+      body: [
+        "I led the development of a testers' application that helped onboard 10,000+ testers within the first month. The platform was designed for ease of use, and its intuitive interface helped drive high adoption rates among new testers.",
+      ],
+      links: [{ label: "Visit the testers' application", href: PEPPERMINT_TESTER_URL }],
     },
     {
       id: "stream-social-listening",
@@ -179,6 +188,7 @@ const PEPPERMINT = defineStory({
   impactSummary: [
     "Launched a product feedback application used by companies like Kuda",
     "Led the design and build of Stream, an AI social listening product for X and YouTube",
+    "Built the testers' application that onboarded 10,000+ testers in a month",
     "Architected in-app usability tests and surveys which generated over $1,000 within 3 months",
     "Shipped the in-app credit wallet and Stripe billing, with tiered pricing and one-click repeat purchases",
     "Made data-intensive operations 50x faster through query optimizations and caching",

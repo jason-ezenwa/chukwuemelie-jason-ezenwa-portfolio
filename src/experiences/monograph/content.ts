@@ -2,6 +2,7 @@ import { IMPACT_STORIES, type ContributionId, type ImpactStoryId } from "@/conte
 import {
   GITHUB_URL,
   LINKEDIN_URL,
+  PEPPERMINT_TESTER_URL,
   POST_URLS,
   PROJECT_URLS,
   RESUME_URL,
@@ -78,6 +79,10 @@ export const IMPACT = {
     cap: "Faster data-intensive operations at Peppermint, through query optimisation and caching.",
   } satisfies MonographFigure,
   figures: [
+    {
+      num: "10,000+",
+      cap: "Testers onboarded in the first month of Peppermint’s testers’ app.",
+    },
     { num: "60%", cap: "More reliable deployments at LaborHack, through feature toggles and tests." },
     { num: "₦45m", cap: "Revenue from systems built at LaborHack." },
     {
@@ -363,8 +368,14 @@ export const STORY_FRAMING: { [StoryId in ImpactStoryId]: MonographStoryFraming<
     sidenoteExtras: [
       { term: "Clients", detail: "Kuda, among others" },
       { term: "Also shipped", detail: "Stream, AI social listening" },
+      { term: "Also shipped", detail: "Testers’ app", href: PEPPERMINT_TESTER_URL },
     ],
     metrics: [
+      {
+        kicker: "Adoption",
+        num: "10,000+",
+        cap: "Testers onboarded within the first month.",
+      },
       {
         kicker: "Performance",
         num: "50×",
@@ -384,6 +395,7 @@ export const STORY_FRAMING: { [StoryId in ImpactStoryId]: MonographStoryFraming<
     },
     contributionKickers: {
       "product-feedback-application": "Product",
+      "testers-application-development": "Adoption",
       "stream-social-listening": "AI",
       "performance-optimization-and-scaling": "Performance",
       "wallet-system-implementation": "Payments",
