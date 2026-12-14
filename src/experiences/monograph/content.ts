@@ -83,6 +83,7 @@ export const IMPACT = {
       num: "10,000+",
       cap: "Testers onboarded in the first month of Peppermint’s testers’ app.",
     },
+    { num: "60%", cap: "More reliable deployments at LaborHack, through feature toggles and tests." },
     { num: "₦45m", cap: "Revenue from systems built at LaborHack." },
     {
       num: "55%",
@@ -91,10 +92,6 @@ export const IMPACT = {
     {
       num: "156%",
       cap: "User growth in 12 days after the Scooler AI redesign & marketing.",
-    },
-    {
-      num: "5–10×",
-      cap: "Fewer LLM round-trips from batched tool calls in Skye, Scooler’s AI agent.",
     },
   ] satisfies MonographFigure[],
 };
@@ -123,7 +120,7 @@ export const HOME_STORIES: Record<ImpactStoryId, MonographHomeStory> = {
     role: "Lead Software Engineer → Fractional Head of Engineering",
     points: [
       "Launched a product feedback application used by companies like Kuda.",
-      "Built AI-powered pipelines with LLMs to generate usability study reports.",
+      "Led the design and build of Stream, an AI social listening product for X and YouTube.",
       "Architected in-app usability tests and surveys which generated over $1,000 within 3 months.",
     ],
   },
@@ -132,8 +129,8 @@ export const HOME_STORIES: Record<ImpactStoryId, MonographHomeStory> = {
     role: "Software Engineer",
     points: [
       "Built systems for artisan recruitment, home maintenance and AI-driven portfolios, generating over ₦45m in revenue.",
-      "Provided data-driven insights that guided product improvements and optimised funnels.",
-      "Improved the flexibility and reliability of software deployments, ensuring 99.9% uptime.",
+      "Built an external-facing REST API that lets third-party companies outsource facility maintenance.",
+      "Improved the reliability of software deployments by 60%.",
     ],
   },
   "wynk-limited": {
@@ -351,36 +348,27 @@ export const STORY_FRAMING: { [StoryId in ImpactStoryId]: MonographStoryFraming<
         num: "156%",
         cap: "User growth in 12 days after the redesign & marketing.",
       },
-      {
-        kicker: "Efficiency",
-        num: "5–10×",
-        cap: "Fewer LLM inference round-trips from batched tool calls.",
-      },
     ],
     pull: {
       marked: "An AI agent",
       rest: " that guides each student from discovery to essays and application.",
-      caption: "On Skye, kept reliable by an eval harness",
+      caption: "On Skye, Scooler’s AI agent",
     },
     contributionKickers: {
       "skye-ai-agent": "Agents",
       "sat-test-prep": "Learning",
       "redesign-and-growth": "Growth",
-      "inference-and-reliability": "Efficiency",
       "infrastructure-and-analytics": "Infrastructure",
       "engineering-process": "Process",
     },
   },
   "product-feedback": {
     titleLines: ["Product", "Feedback &", "Scaling", "Operations"],
-    deck: "From Lead Software Engineer to Fractional Head of Engineering: building the AI-powered feedback product at the core of Peppermint, and the team that ships it.",
+    deck: "From Lead Software Engineer to Fractional Head of Engineering: building Peppermint’s product feedback application, launching Stream, and leading engineering direction.",
     sidenoteExtras: [
       { term: "Clients", detail: "Kuda, among others" },
-      {
-        term: "Also shipped",
-        detail: "Testers’ app",
-        href: PEPPERMINT_TESTER_URL,
-      },
+      { term: "Also shipped", detail: "Stream, AI social listening" },
+      { term: "Also shipped", detail: "Testers’ app", href: PEPPERMINT_TESTER_URL },
     ],
     metrics: [
       {
@@ -400,23 +388,23 @@ export const STORY_FRAMING: { [StoryId in ImpactStoryId]: MonographStoryFraming<
       },
     ],
     pull: {
-      marked: "An AI-powered feedback application",
-      rest: " that became the core of Peppermint’s offering.",
+      marked: "A product feedback application",
+      rest: " that gives companies like Kuda evidence to build from.",
       caption:
         "On the product feedback application, used by clients including Kuda",
     },
     contributionKickers: {
       "product-feedback-application": "Product",
       "testers-application-development": "Adoption",
+      "stream-social-listening": "AI",
       "performance-optimization-and-scaling": "Performance",
       "wallet-system-implementation": "Payments",
-      "technical-leadership": "Leadership",
       "fractional-head-of-engineering": "Direction",
     },
   },
   "blue-collar-empowerment": {
     titleLines: ["Blue-Collar", "Empowerment", "Infrastructure"],
-    deck: "Building the systems that connect skilled blue-collar artisans to jobs, training and income: recruitment, home maintenance, AI portfolios and the payouts behind them.",
+    deck: "Building the systems that connect skilled blue-collar artisans to jobs, training and income: recruitment, home maintenance, AI portfolios and a REST API for third-party partners.",
     metrics: [
       {
         kicker: "Revenue",
@@ -425,8 +413,8 @@ export const STORY_FRAMING: { [StoryId in ImpactStoryId]: MonographStoryFraming<
       },
       {
         kicker: "Reliability",
-        num: "99.9%",
-        cap: "Uptime from more flexible, reliable deployments.",
+        num: "60%",
+        cap: "More reliable deployments with feature toggles and tests.",
       },
       {
         kicker: "Reach",
@@ -443,10 +431,7 @@ export const STORY_FRAMING: { [StoryId in ImpactStoryId]: MonographStoryFraming<
       "artisan-recruitment-and-home-maintenance-tools": "Revenue",
       "ai-driven-artisan-portfolio-system": "AI",
       "facility-maintenance-rest-api": "Integrations",
-      "semi-automated-payout-system": "Payments",
-      "analytics-and-funnel-optimization": "Analytics",
       "deployment-and-release-engineering": "Reliability",
-      "seo-and-visibility": "Growth",
     },
   },
   "wynk-limited": {
