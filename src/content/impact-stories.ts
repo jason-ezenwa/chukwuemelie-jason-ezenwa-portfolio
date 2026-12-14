@@ -4,7 +4,6 @@ import {
   LABORHACK_HOMEOWNERS_URL,
   LABORHACK_PORTFOLIO_URL,
   LABORHACK_URL,
-  PEPPERMINT_TESTER_URL,
   PEPPERMINT_URL,
   SCOOLER_URL,
   WYNK_PLAY_STORE_URL,
@@ -61,7 +60,7 @@ const SCOOLER_AI = defineStory({
   company: "Scooler AI",
   companyUrl: SCOOLER_URL,
   title: "Agentic AI for College Applications",
-  roles: [{ title: "Lead Software Engineer", start: "2026-05", end: null }],
+  roles: [{ title: "Lead Software Engineer", start: "2026-05", end: "2026-12" }],
   stack: [
     "TypeScript",
     "React",
@@ -100,13 +99,6 @@ const SCOOLER_AI = defineStory({
       ],
     },
     {
-      id: "inference-and-reliability",
-      title: "Inference & Reliability",
-      body: [
-        "Batched Skye's tool calls to cut LLM inference round-trips 5–10x, and built an eval harness for reliability.",
-      ],
-    },
-    {
       id: "infrastructure-and-analytics",
       title: "Infrastructure & Analytics",
       body: [
@@ -128,7 +120,6 @@ const SCOOLER_AI = defineStory({
     "Led the platform from build to production launch, landing 85+ PRs in 6 weeks",
     "Built Skye, an AI agent that guides students from discovery to essays and application",
     "Led the redesign that grew the user base 156% in 12 days",
-    "Cut Skye's LLM inference round-trips 5–10x with batched tool calls",
     "Shipped SAT test prep over a 1,000+ question bank",
   ],
 });
@@ -144,26 +135,24 @@ const PEPPERMINT = defineStory({
   ],
   stack: ["Next.js", "NestJS", "TypeScript", "Vercel AI SDK", "MongoDB", "AWS"],
   overview: [
-    "Peppermint develops digital tools to help companies collect and analyze product feedback. Starting as Lead Software Engineer, I directed engineering efforts to build user-facing applications that enhanced the product feedback process. In January 2026, I transitioned to Fractional Head of Engineering — leading technical direction and cross-functional alignment.",
+    "Peppermint develops digital tools to help companies collect and analyze product feedback. Starting as Lead Software Engineer, I led engineering on its product feedback application and on Stream, an AI social listening product. In January 2026, I transitioned to Fractional Head of Engineering — leading technical direction and cross-functional alignment.",
   ],
   contributions: [
     {
       id: "product-feedback-application",
       title: "Product Feedback Application",
       body: [
-        "Directed engineering efforts to create an AI-powered product feedback application that allowed clients (e.g Kuda) to gather, organize, and analyze detailed feedback from testers. This tool is the core part of Peppermint's offerings, enabling more informed product development decisions.",
-        "Built AI-powered pipelines with LLMs to generate usability study reports, improving feedback insights for clients.",
+        "Launched a product feedback application built with TypeScript, Next.js and NestJS, enabling data-driven product development for companies (e.g Kuda) and individuals.",
         "Enabled the company to organically generate $1,000+ in revenue within 3 months by architecting in-app usability tests and surveys, validating early product-market fit.",
       ],
       links: [{ label: "Visit Peppermint", href: PEPPERMINT_URL }],
     },
     {
-      id: "testers-application-development",
-      title: "Testers' Application Development",
+      id: "stream-social-listening",
+      title: "Stream, AI Social Listening",
       body: [
-        "I led the development of a testers' application that helped onboard 10,000+ testers within the first month. The platform was designed for ease of use, and its intuitive interface helped drive high adoption rates among new testers.",
+        "Led the design and build of Stream, an AI social listening product that turns a research question into evidence-backed findings from X and YouTube.",
       ],
-      links: [{ label: "Visit the testers' application", href: PEPPERMINT_TESTER_URL }],
     },
     {
       id: "performance-optimization-and-scaling",
@@ -180,13 +169,6 @@ const PEPPERMINT = defineStory({
       ],
     },
     {
-      id: "technical-leadership",
-      title: "Technical Leadership",
-      body: [
-        "I took the lead in assessing new engineering hires, ensuring the team continued to grow with skilled developers. My leadership in recruitment helped maintain the quality and velocity of the engineering team as we expanded, leading to the successful release of Peppermint V1, following the MVP.",
-      ],
-    },
-    {
       id: "fractional-head-of-engineering",
       title: "Fractional Head of Engineering",
       body: [
@@ -196,10 +178,10 @@ const PEPPERMINT = defineStory({
   ],
   impactSummary: [
     "Launched a product feedback application used by companies like Kuda",
-    "Built AI-powered pipelines with LLMs to generate usability study reports",
+    "Led the design and build of Stream, an AI social listening product for X and YouTube",
     "Architected in-app usability tests and surveys which generated over $1,000 within 3 months",
-    "Built the testers' application that onboarded 10,000+ testers in a month",
     "Shipped the in-app credit wallet and Stripe billing, with tiered pricing and one-click repeat purchases",
+    "Made data-intensive operations 50x faster through query optimizations and caching",
     "Transitioned to Fractional Head of Engineering in January 2026",
   ],
 });
@@ -256,51 +238,17 @@ const LABORHACK = defineStory({
       links: [{ label: "API Documentation", href: LABORHACK_API_DOCS_URL }],
     },
     {
-      id: "semi-automated-payout-system",
-      title: "Semi-Automated Payout System",
-      body: [
-        "Architected and implemented a payout workflow that streamlined payments to artisans and referrers.",
-      ],
-      bullets: [
-        "Reduced processing time",
-        "Improved the quality of life of the customer success team",
-      ],
-    },
-    {
-      id: "analytics-and-funnel-optimization",
-      title: "Analytics & Funnel Optimization",
-      body: [
-        "Managed and implemented analytics dashboards for three key products using MongoDB Charts and Google Analytics.",
-      ],
-      bullets: [
-        "Tracked usage, user behavior, and drop-offs to guide feature improvements",
-        "Played a key role in reducing churn and improving activation",
-      ],
-    },
-    {
       id: "deployment-and-release-engineering",
       title: "Deployment & Release Engineering",
-      body: ["Improved the reliability and flexibility of releases by:"],
-      bullets: [
-        "Introducing feature toggles to control rollout",
-        "Writing unit tests that boosted confidence in deployments and reduced rollback incidents by 40%",
-      ],
-    },
-    {
-      id: "seo-and-visibility",
-      title: "SEO & Visibility",
       body: [
-        "Enhanced the company's online visibility through collaborative SEO strategies with the marketing team.",
-      ],
-      bullets: [
-        "Boosted organic traffic by 28% and improved the platform's visibility in search engines by 21%",
+        "Improved the reliability of software deployments by 60% using feature toggles, journey tests and unit tests.",
       ],
     },
   ],
   impactSummary: [
     "Built systems for artisan recruitment, home maintenance, and AI-driven portfolios, generating over ₦45m in revenue",
-    "Provided data-driven insights that guided product improvements and optimized funnels",
-    "Improved the flexibility and reliability of software deployments ensuring 99.9% uptime",
+    "Built an external-facing REST API that lets third-party companies outsource facility maintenance",
+    "Improved the reliability of software deployments by 60%",
   ],
 });
 

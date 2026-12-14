@@ -14,7 +14,6 @@ export const SCOOLER_URL = "https://scooler.ai/";
 
 export const PEPPERMINT_URL = "https://www.runpeppermint.com/";
 
-export const PEPPERMINT_TESTER_URL = "https://tester.runpeppermint.com/";
 
 export const LABORHACK_URL = "https://www.laborhack.com/";
 
