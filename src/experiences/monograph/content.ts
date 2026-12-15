@@ -177,7 +177,7 @@ const PROJECT_ITEMS = [
     plate: "Pl. B — AI / Reading",
     name: "Gist",
     blurb:
-      "Read along, get recaps from the cast, then talk it through. No spoilers. Gist is a reading companion for the books you own. I designed and built Gist end to end.",
+      "Read along, get recaps from the cast, then talk it through. Gist is a reading companion for the books you own. I designed and built Gist end to end.",
     tags: "TypeScript / NestJS / React / AI",
     image: {
       src: "/images/gist-landing.jpeg",

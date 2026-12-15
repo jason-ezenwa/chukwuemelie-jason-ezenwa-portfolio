@@ -274,7 +274,7 @@ export const ROAST_PROJECTS = {
       image: "/images/gist-landing.jpeg",
       alt: "Gist's landing page: “Your book club, in your pocket.” above the app, where a reader asks about chapter 6 beside a group chat with the book’s cast",
       description:
-        "Read along, get recaps from the cast, then talk it through. No spoilers. Gist is a reading companion for the books you own. I designed and built Gist end to end.",
+        "Read along, get recaps from the cast, then talk it through. Gist is a reading companion for the books you own. I designed and built Gist end to end.",
       stack: "TypeScript · NestJS · React · AI",
     },
     {
