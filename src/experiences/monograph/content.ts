@@ -173,17 +173,17 @@ const PROJECT_ITEMS = [
     },
   },
   {
-    id: "paprwrk",
-    plate: "Pl. B — AI / Logistics",
-    name: "PaprWrk",
+    id: "gist",
+    plate: "Pl. B — AI / Reading",
+    name: "Gist",
     blurb:
-      "Reads the carrier paperwork small freight brokerages get, matches it to loads, and flags what’s missing or wrong before they bill or pay. Prototype, currently testing with freight brokers.",
-    tags: "TypeScript / React / Vite",
+      "Read along, get recaps from the cast, then talk it through. No spoilers. Gist is a reading companion for the books you own. I designed and built Gist end to end.",
+    tags: "TypeScript / NestJS / React / AI",
     image: {
-      src: "/images/paprwrk-dashboard.jpeg",
-      alt: "PaprWrk dashboard listing loads that aren't ready to bill or pay, with missing and mismatched carrier paperwork flagged",
+      src: "/images/gist-landing.jpeg",
+      alt: "Gist's landing page: “Your book club, in your pocket.” above the app, where a reader asks about chapter 6 beside a group chat with the book’s cast",
       width: 2940,
-      height: 1672,
+      height: 1838,
     },
   },
   {
