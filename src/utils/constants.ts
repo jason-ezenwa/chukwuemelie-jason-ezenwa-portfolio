@@ -32,7 +32,7 @@ export const WYNK_PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=ng.wynk.wynksupappsupapp&pli=1";
 
 // Projects
-export type ProjectId = "quarry" | "slack-hop" | "ezenwa-grotesk" | "paprwrk";
+export type ProjectId = "quarry" | "gist" | "slack-hop" | "ezenwa-grotesk";
 
 export interface ProjectUrls {
   live?: string;
@@ -46,15 +46,16 @@ export const PROJECT_URLS: Record<ProjectId, ProjectUrls> = {
     live: "https://quarry.chukwuemelie.com/",
     repo: "https://github.com/jason-ezenwa/quarry",
   },
+  gist: {
+    live: "https://gist.chukwuemelie.com/",
+    repo: "https://github.com/jason-ezenwa/gist",
+  },
   "slack-hop": {
     repo: "https://github.com/jason-ezenwa/slack-hop",
   },
   "ezenwa-grotesk": {
     repo: "https://github.com/jason-ezenwa/ezenwa-grotesk",
     doc: { label: "Font book", href: "/docs/ezenwa-grotesk-font-book.pdf" },
-  },
-  paprwrk: {
-    live: "https://paprwrk.chukwuemelie.com/",
   },
 };
 

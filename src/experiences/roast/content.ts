@@ -266,16 +266,16 @@ export const ROAST_PROJECTS = {
       featured: true,
     },
     {
-      id: "paprwrk",
-      name: "PaprWrk",
-      category: "Logistics",
-      figure: "Fig. 3 — PaprWrk",
-      figureNote: "Paperwork",
-      image: "/images/paprwrk-dashboard.jpeg",
-      alt: "PaprWrk dashboard listing loads that aren't ready to bill or pay, with missing and mismatched carrier paperwork flagged",
+      id: "gist",
+      name: "Gist",
+      category: "AI",
+      figure: "Fig. 3 — Gist",
+      figureNote: "Landing",
+      image: "/images/gist-landing.jpeg",
+      alt: "Gist's landing page: “Your book club, in your pocket.” above the app, where a reader asks about chapter 6 beside a group chat with the book’s cast",
       description:
-        "Reads the carrier paperwork small freight brokerages get, matches it to loads, and flags what's missing or wrong before they bill or pay. Prototype, currently testing with freight brokers.",
-      stack: "TypeScript · React · Vite",
+        "Read along, get recaps from the cast, then talk it through. Gist is a reading companion for the books you own. I designed and built Gist end to end.",
+      stack: "TypeScript · NestJS · React · AI",
     },
     {
       id: "slack-hop",
@@ -302,7 +302,7 @@ export const ROAST_PROJECTS = {
         "A grotesque sans for product interfaces: legible at 12–14px, with character at display sizes. Built to a written spec and measured targets, with automated checks for metrics, collisions and fontbakery.",
       stack: "Python · fontTools · OpenType",
       specimen: EZENWA_GROTESK,
-      // Wide like PaprWrk, so the grid ends on a full row and the specimen has room.
+      // Wide like Quarry, so the grid ends on a full row and the specimen has room.
       featured: true,
     },
   ] satisfies RoastProject[],
