@@ -32,7 +32,7 @@ export const WYNK_PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=ng.wynk.wynksupappsupapp&pli=1";
 
 // Projects
-export type ProjectId = "quarry" | "gist" | "slack-hop" | "ezenwa-grotesk";
+export type ProjectId = "quarry" | "chowder" | "gist" | "slack-hop" | "ezenwa-grotesk";
 
 export interface ProjectUrls {
   live?: string;
@@ -45,6 +45,10 @@ export const PROJECT_URLS: Record<ProjectId, ProjectUrls> = {
   quarry: {
     live: "https://quarry.chukwuemelie.com/",
     repo: "https://github.com/jason-ezenwa/quarry",
+  },
+  chowder: {
+    live: "https://chowder.chukwuemelie.com/",
+    repo: "https://github.com/jason-ezenwa/chowder",
   },
   gist: {
     live: "https://gist.chukwuemelie.com/",
