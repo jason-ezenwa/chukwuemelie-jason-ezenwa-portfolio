@@ -173,8 +173,22 @@ const PROJECT_ITEMS = [
     },
   },
   {
+    id: "chowder",
+    plate: "Pl. B — AI / Food",
+    name: "Chowder",
+    blurb:
+      "Stop thinking about what to eat. Chowder plans your meals around your tastes and places the orders for you on your Chowdeck account. I designed and built Chowder end to end.",
+    tags: "TypeScript / NestJS / React / AI",
+    image: {
+      src: "/images/chowder-posters.jpeg",
+      alt: "Two Chowder posters: “Stop thinking about what to eat.” over the chat asking what you’re in the mood for, and “Weekly meal plans.” over a week of lunches planned under ₦25k",
+      width: 2940,
+      height: 1668,
+    },
+  },
+  {
     id: "gist",
-    plate: "Pl. B — AI / Reading",
+    plate: "Pl. C — AI / Reading",
     name: "Gist",
     blurb:
       "Read along, get recaps from the cast, then talk it through. Gist is a reading companion for the books you own. I designed and built Gist end to end.",
@@ -188,7 +202,7 @@ const PROJECT_ITEMS = [
   },
   {
     id: "slack-hop",
-    plate: "Pl. C — Developer tools",
+    plate: "Pl. D — Developer tools",
     name: "slack-hop",
     blurb:
       "A CLI that lets AI agents read and post across several Slack workspaces as you, where a built-in Slack connector only covers one. I use it every day with Claude Code.",
@@ -203,7 +217,7 @@ const PROJECT_ITEMS = [
   },
   {
     id: "ezenwa-grotesk",
-    plate: "Pl. D — Design engineering",
+    plate: "Pl. E — Design engineering",
     name: "Ezenwa Grotesk",
     blurb:
       "A grotesque sans for product interfaces: legible at 12–14px, with character at display sizes. Built to a written spec and measured targets, with automated checks for metrics, collisions and fontbakery.",
