@@ -56,7 +56,7 @@ export interface RoastNavItem {
 export const ROAST_NAV: RoastNavItem[] = [
   { label: "Work", note: LOT_COUNT, href: "/#impact" },
   { label: "Impact stories", note: "In full", href: "/impact-stories" },
-  { label: "Projects", note: "Single origin", href: "/#projects" },
+  { label: "Projects", note: "Home roasted", href: "/#projects" },
   { label: "Writing", note: "Journal", href: "/#writing" },
   { label: "Contact", note: "Orders", href: "/#contact" },
 ];
@@ -250,7 +250,7 @@ export interface RoastProject {
 }
 
 export const ROAST_PROJECTS = {
-  heading: { strong: "Single origin,", thin: "built end to end." } satisfies RoastSplitHeading,
+  heading: { strong: "Brewed on my own time,", thin: "built end to end." } satisfies RoastSplitHeading,
   items: [
     {
       id: "quarry",
