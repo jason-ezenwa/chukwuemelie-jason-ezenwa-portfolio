@@ -334,7 +334,7 @@ export interface RoastPost {
 
 export const ROAST_WRITING = {
   heading: { strong: "Notes on", thin: "the craft." } satisfies RoastSplitHeading,
-  lede: "Essays on product engineering, careers and implementation, published on Stackademic and Medium.",
+  lede: "Essays on product engineering, careers and implementation.",
   feature: {
     id: "mvps-and-the-engineering-trap",
     kicker: { lead: "Stackademic", bold: "Product" } satisfies RoastKickerCopy,
