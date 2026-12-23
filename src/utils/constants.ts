@@ -66,6 +66,7 @@ export const PROJECT_URLS: Record<ProjectId, ProjectUrls> = {
 // Writing
 export type PostId =
   | "mvps-and-the-engineering-trap"
+  | "built-chowder"
   | "irreplaceable-software-engineer"
   | "beyond-silos"
   | "influence-of-senior-engineers"
@@ -75,6 +76,8 @@ export type PostId =
 export const POST_URLS: Record<PostId, string> = {
   "mvps-and-the-engineering-trap":
     "https://blog.stackademic.com/mvps-and-the-engineering-trap-building-what-actually-matters-6c253bb5b3cd",
+  "built-chowder":
+    "https://medium.com/@chukwuemelie-ezenwa/built-chowder-an-agent-native-food-ordering-app-and-got-immersed-in-it-8bc18c50ef95",
   "irreplaceable-software-engineer":
     "https://blog.stackademic.com/the-irreplaceable-software-engineer-thriving-in-the-age-of-ai-569525593922",
   "beyond-silos":

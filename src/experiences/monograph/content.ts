@@ -259,6 +259,12 @@ const WRITING_POSTS = [
     publication: "Stackademic",
   },
   {
+    id: "built-chowder",
+    topic: "AI",
+    title: "Built Chowder, an agent-native food ordering app, and got immersed in it",
+    publication: "Medium",
+  },
+  {
     id: "irreplaceable-software-engineer",
     topic: "Career",
     title: "The Irreplaceable Software Engineer in the AI Era",

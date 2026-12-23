@@ -334,7 +334,7 @@ export interface RoastPost {
 
 export const ROAST_WRITING = {
   heading: { strong: "Notes on", thin: "the craft." } satisfies RoastSplitHeading,
-  lede: "Essays on product engineering, careers and implementation, published on Stackademic.",
+  lede: "Essays on product engineering, careers and implementation, published on Stackademic and Medium.",
   feature: {
     id: "mvps-and-the-engineering-trap",
     kicker: { lead: "Stackademic", bold: "Product" } satisfies RoastKickerCopy,
@@ -343,6 +343,7 @@ export const ROAST_WRITING = {
       "Many startups fail not because they can't build, but because they build the wrong things — perfectly.",
   } as const,
   posts: [
+    { id: "built-chowder", title: "Built Chowder, an agent-native food ordering app, and got immersed in it", kicker: "Medium · AI" },
     { id: "irreplaceable-software-engineer", title: "The Irreplaceable Software Engineer in the AI era", kicker: "Stackademic · Career" },
     { id: "beyond-silos", title: "The Cross-Disciplinary Role of the Modern Software Engineer", kicker: "Stackademic · Craft" },
     { id: "influence-of-senior-engineers", title: "The Priceless Influence of Senior Software Engineers on Junior Engineers", kicker: "Stackademic · Leadership" },
