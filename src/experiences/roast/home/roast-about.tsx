@@ -1,13 +1,12 @@
 import { cn } from "@/lib/utils";
-import { ROAST_ABOUT, ROAST_YIELD } from "@/experiences/roast/content";
+import { ROAST_ABOUT } from "@/experiences/roast/content";
 import {
   RoastSection,
   RoastSectionHead,
 } from "@/experiences/roast/roast-section";
 import { RoastTextLink } from "@/experiences/roast/roast-text-link";
-import RoastYieldStrip from "@/experiences/roast/roast-yield-strip";
 
-export function RoastAbout() {
+export default function RoastAbout() {
   return (
     <RoastSection id="about" labelledBy="about-h">
       <RoastSectionHead
@@ -46,18 +45,6 @@ export function RoastAbout() {
           ))}
         </div>
       </div>
-    </RoastSection>
-  );
-}
-
-export function RoastYield() {
-  return (
-    <RoastSection labelledBy="yield-h" alt>
-      <RoastSectionHead
-        heading={ROAST_YIELD.heading}
-        headingId="yield-h"
-      />
-      <RoastYieldStrip items={ROAST_YIELD.items} />
     </RoastSection>
   );
 }

@@ -98,22 +98,6 @@ export const ROAST_ABOUT = {
 };
 
 // ---------------------------------------------------------------------------
-// Yield
-// ---------------------------------------------------------------------------
-
-export const ROAST_YIELD = {
-  heading: { strong: "What came", thin: "out of the roaster." } satisfies RoastSplitHeading,
-  items: [
-    { num: "156", sup: "%", what: "user growth in 12 days after the redesign & marketing", kicker: "Scooler AI" },
-    { num: "10,000", sup: "+", what: "testers onboarded in the first month", kicker: "Peppermint" },
-    { num: "50", sup: "x", what: "faster data-intensive operations", kicker: "Peppermint" },
-    { num: "₦45m", sup: "+", what: "revenue from systems built", kicker: "LaborHack" },
-    { num: "60", sup: "%", what: "more reliable deployments", kicker: "LaborHack" },
-    { num: "55", sup: "%", what: "retention increase after a React rebuild", kicker: "Wynk" },
-  ] satisfies RoastYieldItem[],
-};
-
-// ---------------------------------------------------------------------------
 // Stack menu board
 // ---------------------------------------------------------------------------
 
@@ -193,13 +177,20 @@ export const ROAST_STACK = {
 };
 
 // ---------------------------------------------------------------------------
-// Impact (home lots)
+// Impact (home summary)
 // ---------------------------------------------------------------------------
 
 export const ROAST_IMPACT = {
-  heading: { strong: "Roasted in production,", thin: "labelled honestly." } satisfies RoastSplitHeading,
-  lede: "Each role, read like a bag label: where it came from, how it was processed, how long it roasted, and what it yielded.",
-  readStory: "Read the story",
+  heading: { strong: "Roasted in production,", thin: "proven in the cup." } satisfies RoastSplitHeading,
+  readStories: "Read the full stories",
+  yield: [
+    { num: "156", sup: "%", what: "user growth in 12 days after the redesign & marketing", kicker: "Scooler AI" },
+    { num: "10,000", sup: "+", what: "testers onboarded in the first month", kicker: "Peppermint" },
+    { num: "50", sup: "x", what: "faster data-intensive operations", kicker: "Peppermint" },
+    { num: "₦45m", sup: "+", what: "revenue from systems built", kicker: "LaborHack" },
+    { num: "60", sup: "%", what: "more reliable deployments", kicker: "LaborHack" },
+    { num: "55", sup: "%", what: "retention increase after a React rebuild", kicker: "Wynk" },
+  ] satisfies RoastYieldItem[],
 };
 
 // ---------------------------------------------------------------------------
@@ -344,6 +335,8 @@ export const ROAST_CONTACT = {
 // ---------------------------------------------------------------------------
 
 export const ROAST_STORIES_PAGE = {
+  heading: { strong: "Roasted in production,", thin: "labelled honestly." } satisfies RoastSplitHeading,
+  lede: "Each role, read like a bag label: where it came from, how it was processed, how long it roasted, and what it yielded.",
   back: "Back to all lots",
   backHref: "/#impact",
   indexKicker: "The lots",
@@ -368,11 +361,12 @@ export interface RoastStoryFraming<StoryId extends ImpactStoryId = ImpactStoryId
   /** Start `YYMM` */
   lot: string;
   title: RoastSplitHeading;
-  /** Home lot card copy */
-  lotCard: {
-    process: string;
-    yieldLine: string;
-    bullets: string[];
+  /** Headline result on the story's lot label */
+  yieldLine: string;
+  /** Home summary, read as `before company after` */
+  summary: {
+    before: string;
+    after: string;
   };
   yield: RoastYieldItem[];
   /** One roast-phase name per role; the phase bar only shows with more than one role */
@@ -386,15 +380,11 @@ export const ROAST_STORY_FRAMING: { [StoryId in ImpactStoryId]: RoastStoryFramin
   "agentic-college-applications": {
     lot: "2605",
     title: { strong: "Agentic AI", thin: "for College Applications" },
-    lotCard: {
-      process: "Lead Software Engineer",
-      yieldLine: "156% user growth",
-      bullets: [
-        "Led engineering for an agentic AI platform for college applications, from build to production launch, landing 85+ PRs in 6 weeks",
-        "Built Skye, an AI agent that guides each student's application journey from discovery to essays and application",
-        "Built SAT test prep with an adaptive diagnostic, AI-assisted study plans, practice drills and full-length mock exams over a 1,000+ question bank",
-        "Led the application's redesign and supported marketing efforts, improving UI/UX and growing the user base by 156% in 12 days",
-      ],
+    yieldLine: "156% user growth",
+    summary: {
+      before: "I led engineering at",
+      after:
+        ", taking an AI platform for college applications from build to launch with 85+ PRs in 6 weeks. I built Skye, the AI agent that guides students from discovery to application. Post launch, I led the platform’s redesign.",
     },
     yield: [
       { num: "85", sup: "+", what: "PRs landed in 6 weeks, build to launch", kicker: "Launch" },
@@ -415,14 +405,11 @@ export const ROAST_STORY_FRAMING: { [StoryId in ImpactStoryId]: RoastStoryFramin
   "product-feedback": {
     lot: "2404",
     title: { strong: "Product Feedback", thin: "& Scaling Operations" },
-    lotCard: {
-      process: "Lead Software Engineer → Fractional Head of Engineering",
-      yieldLine: "$1,000+ in 3 months",
-      bullets: [
-        "Launched a product feedback application used by companies like Kuda",
-        "Led the design and build of Stream, an AI social listening product for X and YouTube",
-        "Architected in-app usability tests and surveys which generated over $1,000 within 3 months",
-      ],
+    yieldLine: "$1,000+ in 3 months",
+    summary: {
+      before: "At",
+      after:
+        " I went from Lead Software Engineer to Fractional Head of Engineering. I launched a product feedback app used by companies like Kuda, and led the design and build of Stream, an AI social listening product.",
     },
     yield: [
       { num: "10,000", sup: "+", what: "testers onboarded within the first month", kicker: "Testers' app" },
@@ -447,14 +434,11 @@ export const ROAST_STORY_FRAMING: { [StoryId in ImpactStoryId]: RoastStoryFramin
   "blue-collar-empowerment": {
     lot: "2401",
     title: { strong: "Blue-Collar", thin: "Empowerment Infrastructure" },
-    lotCard: {
-      process: "Software Engineer",
-      yieldLine: "₦45m+ revenue",
-      bullets: [
-        "Built systems for artisan recruitment, home maintenance, and AI-driven portfolios, generating over ₦45m in revenue",
-        "Built an external-facing REST API that lets third-party companies outsource facility maintenance",
-        "Improved the reliability of software deployments by 60%",
-      ],
+    yieldLine: "₦45m+ revenue",
+    summary: {
+      before: "At",
+      after:
+        " I was a Software Engineer, helping launch three product lines. One connects 1,000+ homeowners with skilled labor, and an AI portfolio builder helps 5,000+ artisans present their work.",
     },
     yield: [
       { num: "₦45m", sup: "+", what: "revenue from three product lines", kicker: "Product lines" },
@@ -476,14 +460,11 @@ export const ROAST_STORY_FRAMING: { [StoryId in ImpactStoryId]: RoastStoryFramin
   "wynk-limited": {
     lot: "2309",
     title: { strong: "Building a Lifestyle Super App", thin: "and Web Platform" },
-    lotCard: {
-      process: "Full Stack Developer",
-      yieldLine: "+55% retention",
-      bullets: [
-        "Contributed to a lifestyle super app, focusing on financial services",
-        "Rebuilt the company web application in React, increasing retention by 55%",
-        "Led technical and culture-fit assessment of new hires",
-      ],
+    yieldLine: "+55% retention",
+    summary: {
+      before: "I started as a Full Stack Developer at",
+      after:
+        ", working on the financial services in its super app. I also rebuilt the web app in React and helped hire 4 people.",
     },
     yield: [
       { num: "55", sup: "%", what: "retention increase after a React rebuild", kicker: "Web app" },

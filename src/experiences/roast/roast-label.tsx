@@ -60,28 +60,6 @@ export function RoastLabelTop({ children }: { children: ReactNode }) {
   );
 }
 
-/** Bulleted notes with copper dashes */
-export function RoastNotes({ items }: { items: string[] }) {
-  return (
-    <ul className="roast-notes">
-      {items.map((item) => (
-        <li
-          key={item}
-          className={cn(
-            // Size and spacing
-            "pb-3 pl-[18px]",
-            // Text
-            "text-base leading-[1.45] text-roast-ink-2",
-            // Layout
-            "relative",
-          )}>
-          {item}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 export function RoastLabelFoot({
   className,
   children,

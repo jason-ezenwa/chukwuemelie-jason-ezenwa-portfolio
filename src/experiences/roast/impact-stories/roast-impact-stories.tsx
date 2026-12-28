@@ -2,10 +2,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { IMPACT_STORIES } from "@/content/impact-stories";
 import SiteHead from "@/experiences/site-head";
-import {
-  ROAST_IMPACT,
-  ROAST_STORIES_PAGE,
-} from "@/experiences/roast/content";
+import { ROAST_STORIES_PAGE } from "@/experiences/roast/content";
 import RoastStory, {
   roastBackIconClassName,
   roastBackLinkClassName,
@@ -57,7 +54,7 @@ export default function RoastImpactStories({ asOf }: { asOf: string }) {
               "max-w-[24ch]",
             )}>
             <RoastSplit
-              heading={ROAST_IMPACT.heading}
+              heading={ROAST_STORIES_PAGE.heading}
               thinClassName={roastStoryThinClassName}
             />
           </h1>
@@ -68,7 +65,7 @@ export default function RoastImpactStories({ asOf }: { asOf: string }) {
               // Text
               "text-[1.1rem] text-roast-ink-2",
             )}>
-            {ROAST_IMPACT.lede}
+            {ROAST_STORIES_PAGE.lede}
           </p>
 
           <nav
