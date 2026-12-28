@@ -85,7 +85,7 @@ export default function MonographImpactStories({ asOf }: { asOf: string }) {
                   label="Next impact story"
                   kicker={IMPACT_STORIES_PAGE.nextKicker}
                   stories={[nextStory]}
-                  className="mt-[clamp(72px,10vw,160px)]"
+                  className="mt-[clamp(80px,8vw,128px)]"
                 />
               )}
             </div>

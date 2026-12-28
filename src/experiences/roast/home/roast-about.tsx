@@ -1,15 +1,15 @@
 import { cn } from "@/lib/utils";
-import { ROAST_ABOUT, ROAST_YIELD } from "@/experiences/roast/content";
+import { ROAST_ABOUT } from "@/experiences/roast/content";
 import {
+  ROAST_PROSE,
   RoastSection,
   RoastSectionHead,
 } from "@/experiences/roast/roast-section";
 import { RoastTextLink } from "@/experiences/roast/roast-text-link";
-import RoastYieldStrip from "@/experiences/roast/roast-yield-strip";
 
-export function RoastAbout() {
+export default function RoastAbout() {
   return (
-    <RoastSection id="about" labelledBy="about-h">
+    <RoastSection id="about" labelledBy="about-h" alt>
       <RoastSectionHead
         heading={ROAST_ABOUT.heading}
         headingId="about-h"
@@ -26,8 +26,8 @@ export function RoastAbout() {
               // Size and spacing
               "[&+p]:mt-[1em]",
               // Text
-              "text-[clamp(1.2rem,2.2vw,1.5rem)] font-[350] leading-[1.5] text-roast-ink-2",
-              index === 0 && ["roast-drop-cap", "text-roast-ink"],
+              ROAST_PROSE,
+              index === 0 && "roast-drop-cap",
             )}>
             {paragraph}
           </p>
@@ -46,18 +46,6 @@ export function RoastAbout() {
           ))}
         </div>
       </div>
-    </RoastSection>
-  );
-}
-
-export function RoastYield() {
-  return (
-    <RoastSection labelledBy="yield-h" alt>
-      <RoastSectionHead
-        heading={ROAST_YIELD.heading}
-        headingId="yield-h"
-      />
-      <RoastYieldStrip items={ROAST_YIELD.items} />
     </RoastSection>
   );
 }

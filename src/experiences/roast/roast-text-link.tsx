@@ -62,7 +62,7 @@ export function RoastTextLink({
   );
 }
 
-/** Text-link look for use inside a larger link, e.g. a next-card. */
+/** Text-link look for use inside a larger link, e.g. a story card. */
 export function RoastTextLinkLabel({ children }: { children: ReactNode }) {
   return (
     <span className={ROAST_TEXT_LINK}>

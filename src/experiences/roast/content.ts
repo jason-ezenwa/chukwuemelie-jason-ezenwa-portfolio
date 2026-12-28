@@ -1,4 +1,4 @@
-import { IMPACT_STORIES, type ContributionId, type ImpactStoryId } from "@/content/impact-stories";
+import { IMPACT_STORIES, type ImpactStoryId } from "@/content/impact-stories";
 import {
   GITHUB_URL,
   LINKEDIN_URL,
@@ -98,22 +98,6 @@ export const ROAST_ABOUT = {
 };
 
 // ---------------------------------------------------------------------------
-// Yield
-// ---------------------------------------------------------------------------
-
-export const ROAST_YIELD = {
-  heading: { strong: "What came", thin: "out of the roaster." } satisfies RoastSplitHeading,
-  items: [
-    { num: "156", sup: "%", what: "user growth in 12 days after the redesign & marketing", kicker: "Scooler AI" },
-    { num: "10,000", sup: "+", what: "testers onboarded in the first month", kicker: "Peppermint" },
-    { num: "50", sup: "x", what: "faster data-intensive operations", kicker: "Peppermint" },
-    { num: "₦45m", sup: "+", what: "revenue from systems built", kicker: "LaborHack" },
-    { num: "60", sup: "%", what: "more reliable deployments", kicker: "LaborHack" },
-    { num: "55", sup: "%", what: "retention increase after a React rebuild", kicker: "Wynk" },
-  ] satisfies RoastYieldItem[],
-};
-
-// ---------------------------------------------------------------------------
 // Stack menu board
 // ---------------------------------------------------------------------------
 
@@ -193,13 +177,20 @@ export const ROAST_STACK = {
 };
 
 // ---------------------------------------------------------------------------
-// Impact (home lots)
+// Impact (home summary)
 // ---------------------------------------------------------------------------
 
 export const ROAST_IMPACT = {
-  heading: { strong: "Roasted in production,", thin: "labelled honestly." } satisfies RoastSplitHeading,
-  lede: "Each role, read like a bag label: where it came from, how it was processed, how long it roasted, and what it yielded.",
-  readStory: "Read the story",
+  heading: { strong: "Roasted in production,", thin: "proven in the cup." } satisfies RoastSplitHeading,
+  readStories: "Read the full stories",
+  yield: [
+    { num: "156", sup: "%", what: "user growth in 12 days after the redesign & marketing", kicker: "Scooler AI" },
+    { num: "10,000", sup: "+", what: "testers onboarded in the first month", kicker: "Peppermint" },
+    { num: "50", sup: "x", what: "faster data-intensive operations", kicker: "Peppermint" },
+    { num: "₦45m", sup: "+", what: "revenue from systems built", kicker: "LaborHack" },
+    { num: "60", sup: "%", what: "more reliable deployments", kicker: "LaborHack" },
+    { num: "55", sup: "%", what: "retention increase after a React rebuild", kicker: "Wynk" },
+  ] satisfies RoastYieldItem[],
 };
 
 // ---------------------------------------------------------------------------
@@ -344,12 +335,13 @@ export const ROAST_CONTACT = {
 // ---------------------------------------------------------------------------
 
 export const ROAST_STORIES_PAGE = {
+  heading: { strong: "Roasted in production,", thin: "labelled honestly." } satisfies RoastSplitHeading,
+  lede: "Each role, read like a bag label: where it came from, how it was processed, how long it roasted, and what it yielded.",
   back: "Back to all lots",
   backHref: "/#impact",
   indexKicker: "The lots",
   overviewKicker: "Overview",
   brewHeading: "How it was brewed",
-  nextKicker: "Next lot",
   viewLot: "View lot",
   backToTop: "Back to all lots",
 };
@@ -358,44 +350,23 @@ export const ROAST_STORIES_PAGE = {
 // Story framing (per ImpactStoryId). Detailed content lives in @/content/impact-stories.
 // ---------------------------------------------------------------------------
 
-export interface RoastContributionFraming {
-  kicker: string;
-  metric?: string;
-  metricCap?: string;
-}
-
-export interface RoastStoryFraming<StoryId extends ImpactStoryId = ImpactStoryId> {
+export interface RoastStoryFraming {
   /** Start `YYMM` */
   lot: string;
   title: RoastSplitHeading;
-  /** Home lot card copy */
-  lotCard: {
-    process: string;
-    yieldLine: string;
-    bullets: string[];
-  };
+  /** Headline result on the story's lot label */
+  yieldLine: string;
   yield: RoastYieldItem[];
   /** One roast-phase name per role; the phase bar only shows with more than one role */
   phaseNames?: string[];
   pullQuote: { text: string; bold: string };
-  /** One entry per contribution in the shared story; a missing one fails the type check */
-  contributions: Record<ContributionId<StoryId>, RoastContributionFraming>;
 }
 
-export const ROAST_STORY_FRAMING: { [StoryId in ImpactStoryId]: RoastStoryFraming<StoryId> } = {
+export const ROAST_STORY_FRAMING: Record<ImpactStoryId, RoastStoryFraming> = {
   "agentic-college-applications": {
     lot: "2605",
     title: { strong: "Agentic AI", thin: "for College Applications" },
-    lotCard: {
-      process: "Lead Software Engineer",
-      yieldLine: "156% user growth",
-      bullets: [
-        "Led engineering for an agentic AI platform for college applications, from build to production launch, landing 85+ PRs in 6 weeks",
-        "Built Skye, an AI agent that guides each student's application journey from discovery to essays and application",
-        "Built SAT test prep with an adaptive diagnostic, AI-assisted study plans, practice drills and full-length mock exams over a 1,000+ question bank",
-        "Led the application's redesign and supported marketing efforts, improving UI/UX and growing the user base by 156% in 12 days",
-      ],
-    },
+    yieldLine: "156% user growth",
     yield: [
       { num: "85", sup: "+", what: "PRs landed in 6 weeks, build to launch", kicker: "Launch" },
       { num: "156", sup: "%", what: "user growth in 12 days after the redesign & marketing", kicker: "Growth" },
@@ -404,26 +375,11 @@ export const ROAST_STORY_FRAMING: { [StoryId in ImpactStoryId]: RoastStoryFramin
       text: "An AI agent that guides each student",
       bold: "from discovery to application.",
     },
-    contributions: {
-      "skye-ai-agent": { kicker: "Agent", metric: "Skye", metricCap: "guides students from discovery to application" },
-      "sat-test-prep": { kicker: "Test prep", metric: "1,000+", metricCap: "question bank" },
-      "redesign-and-growth": { kicker: "Redesign", metric: "156%", metricCap: "user growth in 12 days" },
-      "infrastructure-and-analytics": { kicker: "Infrastructure", metric: "End to end", metricCap: "AWS · Terraform · PostHog" },
-      "engineering-process": { kicker: "Process" },
-    },
   },
   "product-feedback": {
     lot: "2404",
     title: { strong: "Product Feedback", thin: "& Scaling Operations" },
-    lotCard: {
-      process: "Lead Software Engineer → Fractional Head of Engineering",
-      yieldLine: "$1,000+ in 3 months",
-      bullets: [
-        "Launched a product feedback application used by companies like Kuda",
-        "Led the design and build of Stream, an AI social listening product for X and YouTube",
-        "Architected in-app usability tests and surveys which generated over $1,000 within 3 months",
-      ],
-    },
+    yieldLine: "$1,000+ in 3 months",
     yield: [
       { num: "10,000", sup: "+", what: "testers onboarded within the first month", kicker: "Testers' app" },
       { num: "50", sup: "x", what: "faster data-intensive operations", kicker: "Query + caching" },
@@ -435,27 +391,11 @@ export const ROAST_STORY_FRAMING: { [StoryId in ImpactStoryId]: RoastStoryFramin
       text: "A product feedback application that gives companies like Kuda",
       bold: "evidence to build from.",
     },
-    contributions: {
-      "product-feedback-application": { kicker: "Core product", metric: "$1,000+", metricCap: "organic revenue in 3 months" },
-      "testers-application-development": { kicker: "Adoption", metric: "10,000+", metricCap: "testers in the first month" },
-      "stream-social-listening": { kicker: "AI", metric: "Stream", metricCap: "social listening on X and YouTube" },
-      "performance-optimization-and-scaling": { kicker: "Performance", metric: "50x", metricCap: "faster data-intensive operations" },
-      "wallet-system-implementation": { kicker: "Payments", metric: "Mints", metricCap: "credit wallet, with Stripe billing" },
-      "fractional-head-of-engineering": { kicker: "Leadership", metric: "2026", metricCap: "from January" },
-    },
   },
   "blue-collar-empowerment": {
     lot: "2401",
     title: { strong: "Blue-Collar", thin: "Empowerment Infrastructure" },
-    lotCard: {
-      process: "Software Engineer",
-      yieldLine: "₦45m+ revenue",
-      bullets: [
-        "Built systems for artisan recruitment, home maintenance, and AI-driven portfolios, generating over ₦45m in revenue",
-        "Built an external-facing REST API that lets third-party companies outsource facility maintenance",
-        "Improved the reliability of software deployments by 60%",
-      ],
-    },
+    yieldLine: "₦45m+ revenue",
     yield: [
       { num: "₦45m", sup: "+", what: "revenue from three product lines", kicker: "Product lines" },
       { num: "60", sup: "%", what: "more reliable deployments", kicker: "Releases" },
@@ -466,25 +406,11 @@ export const ROAST_STORY_FRAMING: { [StoryId in ImpactStoryId]: RoastStoryFramin
       text: "Artisan recruitment, home maintenance and AI portfolios —",
       bold: "over ₦45m in revenue.",
     },
-    contributions: {
-      "artisan-recruitment-and-home-maintenance-tools": { kicker: "Product lines", metric: "₦45m+", metricCap: "revenue across three products" },
-      "ai-driven-artisan-portfolio-system": { kicker: "Portfolios", metric: "5,000+", metricCap: "artisans" },
-      "facility-maintenance-rest-api": { kicker: "Integrations", metric: "B2B", metricCap: "REST API for third parties" },
-      "deployment-and-release-engineering": { kicker: "Releases", metric: "60%", metricCap: "more reliable deployments" },
-    },
   },
   "wynk-limited": {
     lot: "2309",
     title: { strong: "Building a Lifestyle Super App", thin: "and Web Platform" },
-    lotCard: {
-      process: "Full Stack Developer",
-      yieldLine: "+55% retention",
-      bullets: [
-        "Contributed to a lifestyle super app, focusing on financial services",
-        "Rebuilt the company web application in React, increasing retention by 55%",
-        "Led technical and culture-fit assessment of new hires",
-      ],
-    },
+    yieldLine: "+55% retention",
     yield: [
       { num: "55", sup: "%", what: "retention increase after a React rebuild", kicker: "Web app" },
       { num: "4", what: "hires: 3 software developers and 1 product designer", kicker: "Hiring" },
@@ -494,21 +420,5 @@ export const ROAST_STORY_FRAMING: { [StoryId in ImpactStoryId]: RoastStoryFramin
       text: "Rebuilding the web application in React",
       bold: "lifted retention by 55%.",
     },
-    contributions: {
-      "wynk-super-app-financial-services": { kicker: "Financial services", metric: "Node.js", metricCap: "and Express, server side" },
-      "web-application-rebuild": { kicker: "Web app", metric: "+55%", metricCap: "retention" },
-      "hiring-and-team-scaling": { kicker: "Team", metric: "4", metricCap: "hires who accelerated delivery" },
-      documentation: { kicker: "Docs" },
-    },
   },
 };
-
-/** Framing for one contribution of a story; `undefined` if the id isn't one of that story's contributions */
-export function getRoastContributionFraming(
-  storyId: ImpactStoryId,
-  contributionId: string,
-): RoastContributionFraming | undefined {
-  const contributions: Record<string, RoastContributionFraming> = ROAST_STORY_FRAMING[storyId].contributions;
-
-  return contributions[contributionId];
-}

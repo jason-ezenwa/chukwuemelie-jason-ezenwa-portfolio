@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { BODY_TEXT } from "@/experiences/monograph/primitives";
 
 /** `.pts`: ruled list with an em-dash marker */
 export function PointList({
@@ -16,8 +17,7 @@ export function PointList({
           className={cn(
             // Size and spacing
             "py-2.5",
-            // Text
-            "text-base leading-[1.45]",
+            BODY_TEXT,
             // Border
             "border-t border-mono-rule last:border-b",
             // Layout

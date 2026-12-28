@@ -5,11 +5,10 @@ import {
   STORY_FRAMING,
 } from "@/experiences/monograph/content";
 import { formatPeriod, formatRoles } from "@/experiences/monograph/format";
-import ContributionList, {
-  BODY_P,
-} from "@/experiences/monograph/impact-stories/contribution-list";
+import ContributionList from "@/experiences/monograph/impact-stories/contribution-list";
 import { PointList } from "@/experiences/monograph/point-list";
 import {
+  BODY_P,
   CELL,
   DISPLAY,
   GRID,
@@ -83,7 +82,6 @@ export default function MonographStory({ story }: { story: ImpactStory }) {
   const splitIndex = framing.splitIndex ?? DEFAULT_SPLIT_INDEX;
   const leadContributions = story.contributions.slice(0, splitIndex);
   const restContributions = story.contributions.slice(splitIndex);
-  const [leadParagraph, ...overviewRest] = story.overview;
   const titleId = `${story.id}-title`;
 
   const sidenoteRows: SidenoteRow[] = [
@@ -100,7 +98,7 @@ export default function MonographStory({ story }: { story: ImpactStory }) {
       aria-labelledby={titleId}
       className={cn(
         // Size and spacing
-        "pt-[clamp(56px,8vw,120px)]",
+        "pt-[clamp(80px,8vw,120px)]",
         // Layout
         "scroll-mt-[53px]",
       )}>
@@ -150,17 +148,13 @@ export default function MonographStory({ story }: { story: ImpactStory }) {
         )}>
         <Sidenote rows={sidenoteRows} />
         <div className={ARTICLE}>
-          <p className="text-[clamp(1.15rem,1.55vw,1.45rem)] leading-[1.45] tracking-[-0.01em]">
-            {leadParagraph}
-          </p>
-          {overviewRest.map((paragraph) => (
-            <p key={paragraph} className={cn(BODY_P, "mt-[1em]")}>
+          {story.overview.map((paragraph) => (
+            <p key={paragraph} className={cn(BODY_P, "[&+p]:mt-[1em]")}>
               {paragraph}
             </p>
           ))}
           <ContributionList
             contributions={leadContributions}
-            kickers={framing.contributionKickers}
             className="mt-[clamp(48px,6vw,88px)]"
           />
         </div>
@@ -244,33 +238,12 @@ export default function MonographStory({ story }: { story: ImpactStory }) {
         <div className={SIDENOTE} aria-hidden="true" />
         <div className={ARTICLE}>
           {restContributions.length > 0 && (
-            <ContributionList
-              contributions={restContributions}
-              kickers={framing.contributionKickers}
-            />
+            <ContributionList contributions={restContributions} />
           )}
-          <div
-            className={cn(
-              // Size and spacing
-              "gap-2.5 mt-10 sm:gap-(--mono-gap)",
-              // Layout
-              "grid grid-cols-1 sm:grid-cols-[9rem_1fr]",
-            )}>
-            <span
-              className={cn(
-                MONO,
-                MONO_UP,
-                // Size and spacing
-                "sm:pt-2.5",
-                // Text
-                "text-mono-mid",
-                // Border
-                "sm:border-t sm:border-mono-rule",
-              )}>
-              {IMPACT_STORIES_PAGE.summaryKicker}
-            </span>
-            <PointList points={story.impactSummary} />
-          </div>
+          <p className={cn(MONO, MONO_UP, "mt-10 mb-2.5 text-mono-mid")}>
+            {IMPACT_STORIES_PAGE.summaryKicker}
+          </p>
+          <PointList points={story.impactSummary} />
         </div>
       </div>
     </section>

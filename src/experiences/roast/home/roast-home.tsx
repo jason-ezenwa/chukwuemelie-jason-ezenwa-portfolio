@@ -1,5 +1,5 @@
 import SiteHead from "@/experiences/site-head";
-import { RoastAbout, RoastYield } from "@/experiences/roast/home/roast-about";
+import RoastAbout from "@/experiences/roast/home/roast-about";
 import RoastHero from "@/experiences/roast/home/roast-hero";
 import RoastImpact from "@/experiences/roast/home/roast-impact";
 import RoastProjects from "@/experiences/roast/home/roast-projects";
@@ -15,7 +15,6 @@ export default function RoastHome({ asOf }: { asOf: string }) {
       <div className="roast-anim-fade">
         <RoastHero />
         <RoastAbout />
-        <RoastYield />
         <RoastImpact />
         <RoastProjects />
         <RoastStack />

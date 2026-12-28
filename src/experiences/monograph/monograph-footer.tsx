@@ -9,6 +9,7 @@ import {
   GRID,
   MONO,
   MONO_UP,
+  SECTION_GAP,
   TextLink,
   WRAP,
 } from "@/experiences/monograph/primitives";
@@ -22,8 +23,9 @@ export default function MonographFooter({ asOf }: { asOf: string }) {
         aria-labelledby="contact-h"
         className={cn(
           GRID,
+          SECTION_GAP,
           // Size and spacing
-          "pt-[clamp(72px,10vw,160px)] pb-[clamp(32px,4vw,56px)]",
+          "pb-[clamp(32px,4vw,56px)]",
           // Layout
           "scroll-mt-16",
         )}>

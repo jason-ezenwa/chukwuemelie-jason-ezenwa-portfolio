@@ -13,7 +13,7 @@ import {
 import { RoastTextLinkLabel } from "@/experiences/roast/roast-text-link";
 
 /** Compact lot label that links to a story on `/impact-stories`. */
-export default function RoastNextCard({ story }: { story: ImpactStory }) {
+export default function RoastStoryCard({ story }: { story: ImpactStory }) {
   const framing = ROAST_STORY_FRAMING[story.id];
 
   return (
@@ -44,7 +44,7 @@ export default function RoastNextCard({ story }: { story: ImpactStory }) {
         />
         {/* Stacked so the yield and link sit the same way whatever the yield's length */}
         <RoastLabelFoot className="flex-col items-start">
-          <RoastKicker as="span">{framing.lotCard.yieldLine}</RoastKicker>
+          <RoastKicker as="span">{framing.yieldLine}</RoastKicker>
           <RoastTextLinkLabel>{ROAST_STORIES_PAGE.viewLot}</RoastTextLinkLabel>
         </RoastLabelFoot>
       </RoastLabel>

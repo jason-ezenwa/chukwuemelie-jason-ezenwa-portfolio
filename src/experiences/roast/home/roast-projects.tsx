@@ -93,7 +93,7 @@ function RoastProjectCard({ project }: { project: RoastProject }) {
             // Size and spacing
             "mt-2.5",
             // Text
-            "font-roast-display text-[clamp(1.8rem,3.6vw,2.4rem)] font-bold font-stretch-84% leading-none tracking-[-.025em]",
+            "font-roast-display text-[clamp(1.8rem,3.6vw,2.4rem)] font-semibold font-stretch-84% leading-none tracking-[-.01em] lg:font-bold lg:tracking-[-.025em]",
             project.featured && "lg:text-[3.2rem]",
           )}>
           {project.name}

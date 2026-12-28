@@ -8,6 +8,12 @@ export const roastWrapClassName = cn(
   "mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-10",
 );
 
+/** Serif running text of the home page: About and the impact stories */
+export const ROAST_PROSE = cn(
+  // Text
+  "text-[clamp(1.2rem,2.2vw,1.5rem)] font-[350] leading-[1.5] text-roast-ink",
+);
+
 interface RoastSectionProps {
   id?: string;
   labelledBy: string;
@@ -28,7 +34,7 @@ export function RoastSection({
       aria-labelledby={labelledBy}
       className={cn(
         // Size and spacing
-        "scroll-mt-16 py-[72px] lg:py-28",
+        "scroll-mt-16 py-(--roast-section-pad)",
         alt && [
           // Border
           "border-y border-roast-line",
@@ -55,7 +61,7 @@ export function RoastSplit({
       <span
         className={cn(
           // Text
-          "font-[250] font-stretch-100% text-roast-ink-2",
+          "font-[250] font-stretch-100% text-roast-ink-2 max-lg:tracking-[-.03em]",
           thinClassName,
         )}>
         {heading.thin}
@@ -79,7 +85,7 @@ export function RoastSectionHead({
     <div
       className={cn(
         // Size and spacing
-        "mb-10 gap-3.5 lg:mb-16",
+        "mb-9 gap-3.5 lg:mb-12",
         // Layout
         "flex flex-col",
       )}>
@@ -89,7 +95,7 @@ export function RoastSectionHead({
           // Size and spacing
           "lg:max-w-[16ch]",
           // Text
-          "font-roast-display text-[clamp(2.2rem,6.4vw,4.4rem)] font-bold font-stretch-82% leading-[.95] tracking-[-.03em] [font-variation-settings:'opsz'_96]",
+          "font-roast-display text-[clamp(2.2rem,6.4vw,4.4rem)] font-semibold font-stretch-82% leading-[.95] tracking-[-.01em] lg:font-bold lg:tracking-[-.03em] [font-variation-settings:'opsz'_96]",
         )}>
         <RoastSplit heading={heading} />
       </h2>

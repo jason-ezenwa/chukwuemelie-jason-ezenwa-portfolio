@@ -60,28 +60,6 @@ export function RoastLabelTop({ children }: { children: ReactNode }) {
   );
 }
 
-/** Bulleted notes with copper dashes */
-export function RoastNotes({ items }: { items: string[] }) {
-  return (
-    <ul className="roast-notes">
-      {items.map((item) => (
-        <li
-          key={item}
-          className={cn(
-            // Size and spacing
-            "pb-3 pl-[18px]",
-            // Text
-            "text-base leading-[1.45] text-roast-ink-2",
-            // Layout
-            "relative",
-          )}>
-          {item}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 export function RoastLabelFoot({
   className,
   children,
@@ -106,25 +84,21 @@ export function RoastLabelFoot({
 /** Origin (big condensed display) and title (serif) of a lot */
 export function RoastLotName({
   as: Component = "h3",
-  id,
   origin,
   title,
   className,
 }: {
   as?: ElementType;
-  id?: string;
   origin: string;
   title: string;
   className?: string;
 }) {
   return (
-    <Component
-      id={id}
-      className={className}>
+    <Component className={className}>
       <span
         className={cn(
           // Text
-          "font-roast-display text-[clamp(2.2rem,5vw,2.9rem)] font-bold font-stretch-78% leading-[.95] tracking-[-.03em] [font-variation-settings:'opsz'_96]",
+          "font-roast-display text-[clamp(2.2rem,5vw,2.9rem)] font-semibold font-stretch-78% leading-[.95] tracking-[-.01em] lg:font-bold lg:tracking-[-.03em] [font-variation-settings:'opsz'_96]",
           // Layout
           "block",
         )}>

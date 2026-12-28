@@ -21,8 +21,9 @@
   --roast-cu-4: #edbb8a;
   --roast-btn-bg: #e8d5b9;
   --roast-btn-ink: #17110e;
-  --roast-grain: 0.07;
   --roast-shadow: 0 1px 0 rgba(0, 0, 0, 0.4), 0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  /* Half the gap between sections: each one pads its own side of the edge */
+  --roast-section-pad: 64px;
   color-scheme: dark;
 
   /* Experience switcher */
@@ -32,6 +33,12 @@
   --xp-on-bg: var(--roast-btn-bg);
   --xp-on-fg: var(--roast-btn-ink);
   --xp-font: var(--roast-font-mono);
+}
+
+@media (min-width: 1024px) {
+  :root[data-experience="roast"] {
+    --roast-section-pad: 88px;
+  }
 }
 
 @media (prefers-color-scheme: light) {
@@ -54,7 +61,6 @@
     --roast-cu-4: #c98a52;
     --roast-btn-bg: #1c1410;
     --roast-btn-ink: #f3ece1;
-    --roast-grain: 0.045;
     --roast-shadow: 0 1px 0 rgba(28, 20, 16, 0.06), 0 24px 48px -30px rgba(60, 35, 15, 0.35);
     color-scheme: light;
   }
@@ -79,7 +85,6 @@
   --roast-cu-4: #c98a52;
   --roast-btn-bg: #1c1410;
   --roast-btn-ink: #f3ece1;
-  --roast-grain: 0.045;
   --roast-shadow: 0 1px 0 rgba(28, 20, 16, 0.06), 0 24px 48px -30px rgba(60, 35, 15, 0.35);
   color-scheme: light;
 }
@@ -128,17 +133,6 @@
     transition:
       background-color 0.35s ease,
       color 0.35s ease;
-  }
-
-  /* Grain overlay */
-  :root[data-experience="roast"] body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 90;
-    opacity: var(--roast-grain);
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .42  0 0 0 0 .3  0 0 0 1.1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   }
 
   :root[data-experience="roast"] a {
