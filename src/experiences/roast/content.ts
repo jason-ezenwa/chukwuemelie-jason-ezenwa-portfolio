@@ -80,34 +80,6 @@ export const ROAST_HERO = {
   secondaryCta: { label: "Resume", href: RESUME_URL },
 };
 
-export interface RoastMilestone {
-  event: string;
-  date: string;
-  role: string;
-  /** Point on the 1200×380 curve */
-  x: number;
-  y: number;
-  /** Label anchor and alignment on the desktop chart */
-  labelX: number;
-  labelY: number;
-  anchor: "start" | "end";
-}
-
-export const ROAST_PROFILE = {
-  keyLine: "Scope of ownership",
-  keyDot: "Milestone",
-  title: "Career roast profile, September 2023 to present",
-  description:
-    "A rising curve with five milestones: Wynk in September 2023, LaborHack in January 2024, Peppermint in April 2024, Fractional Head of Engineering in January 2026, and Scooler AI in May 2026.",
-  milestones: [
-    { event: "Charge", date: "Sep 2023", role: "Wynk — Full Stack Developer", x: 80, y: 300, labelX: 100, labelY: 296, anchor: "start" },
-    { event: "Dry end", date: "Jan 2024", role: "LaborHack — Software Engineer", x: 200, y: 225, labelX: 218, labelY: 244, anchor: "start" },
-    { event: "First crack", date: "Apr 2024", role: "Peppermint — Lead Software Engineer", x: 290, y: 170, labelX: 308, labelY: 188, anchor: "start" },
-    { event: "Development", date: "Jan 2026", role: "Fractional Head of Engineering", x: 920, y: 80, labelX: 905, labelY: 118, anchor: "end" },
-    { event: "Second crack", date: "May 2026", role: "Scooler AI — Lead Software Engineer", x: 1040, y: 71.6, labelX: 1024, labelY: 30, anchor: "end" },
-  ] satisfies RoastMilestone[],
-};
-
 // ---------------------------------------------------------------------------
 // About
 // ---------------------------------------------------------------------------

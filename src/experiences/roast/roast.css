@@ -19,8 +19,6 @@
   --roast-cu-2: #d99c62;
   --roast-cu-3: #b36a30;
   --roast-cu-4: #edbb8a;
-  --roast-fill-a: rgba(196, 122, 58, 0.22);
-  --roast-fill-b: rgba(196, 122, 58, 0);
   --roast-btn-bg: #e8d5b9;
   --roast-btn-ink: #17110e;
   --roast-grain: 0.07;
@@ -54,8 +52,6 @@
     --roast-cu-2: #b8743a;
     --roast-cu-3: #8e4f20;
     --roast-cu-4: #c98a52;
-    --roast-fill-a: rgba(166, 94, 37, 0.16);
-    --roast-fill-b: rgba(166, 94, 37, 0);
     --roast-btn-bg: #1c1410;
     --roast-btn-ink: #f3ece1;
     --roast-grain: 0.045;
@@ -81,8 +77,6 @@
   --roast-cu-2: #b8743a;
   --roast-cu-3: #8e4f20;
   --roast-cu-4: #c98a52;
-  --roast-fill-a: rgba(166, 94, 37, 0.16);
-  --roast-fill-b: rgba(166, 94, 37, 0);
   --roast-btn-bg: #1c1410;
   --roast-btn-ink: #f3ece1;
   --roast-grain: 0.045;
@@ -350,172 +344,6 @@
     }
   }
 
-  /* ---------- Roast profile figure ---------- */
-  :root[data-experience="roast"] .roast-swatch-line {
-    background: linear-gradient(90deg, var(--roast-cu-1), var(--roast-cu-2), var(--roast-cu-4));
-  }
-
-  :root[data-experience="roast"] .rp-grid {
-    stroke: var(--roast-line);
-    stroke-width: 1;
-  }
-
-  :root[data-experience="roast"] .rp-axis {
-    stroke: var(--roast-line-strong);
-    stroke-width: 1;
-  }
-
-  :root[data-experience="roast"] .rp-tick {
-    font-family: var(--roast-font-mono);
-    font-size: 12px;
-    fill: var(--roast-muted);
-    letter-spacing: 0.08em;
-  }
-
-  :root[data-experience="roast"] .rp-area {
-    fill: url(#rp-fill);
-    animation: roast-fade 1.2s 1.4s ease both;
-  }
-
-  :root[data-experience="roast"] .rp-curve {
-    fill: none;
-    stroke: url(#rp-copper);
-    stroke-width: 3;
-    stroke-linecap: round;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: roast-draw 2.4s 0.3s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
-  }
-
-  :root[data-experience="roast"] .rp-drop {
-    stroke: var(--roast-line-strong);
-    stroke-dasharray: 2 4;
-  }
-
-  :root[data-experience="roast"] .rp-pt {
-    fill: var(--roast-bg);
-    stroke: var(--roast-accent);
-    stroke-width: 2;
-  }
-
-  :root[data-experience="roast"] .rp-ev {
-    font-family: var(--roast-font-mono);
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    fill: var(--roast-accent-ink);
-    text-transform: uppercase;
-  }
-
-  :root[data-experience="roast"] .rp-role {
-    font-family: var(--roast-font-body);
-    font-size: 16px;
-    fill: var(--roast-ink);
-  }
-
-  /* Gradient stops for the roast-profile curve and area */
-  :root[data-experience="roast"] .rp-stop-cu-1 {
-    stop-color: var(--roast-cu-1);
-  }
-
-  :root[data-experience="roast"] .rp-stop-cu-2 {
-    stop-color: var(--roast-cu-2);
-  }
-
-  :root[data-experience="roast"] .rp-stop-cu-3 {
-    stop-color: var(--roast-cu-3);
-  }
-
-  :root[data-experience="roast"] .rp-stop-cu-4 {
-    stop-color: var(--roast-cu-4);
-  }
-
-  :root[data-experience="roast"] .rp-stop-fill-a {
-    stop-color: var(--roast-fill-a);
-  }
-
-  :root[data-experience="roast"] .rp-stop-fill-b {
-    stop-color: var(--roast-fill-b);
-  }
-
-  :root[data-experience="roast"] .rp-ms {
-    animation: roast-fade 0.6s var(--delay, 0s) ease both;
-  }
-
-  :root[data-experience="roast"] .rp-now {
-    fill: var(--roast-accent);
-  }
-
-  :root[data-experience="roast"] .rp-pulse {
-    fill: none;
-    stroke: var(--roast-accent);
-    transform-origin: 1160px 62px;
-    transform-box: view-box;
-    animation: roast-pulse 2.6s 2.8s ease-out infinite;
-  }
-
-  :root[data-experience="roast"] .rp-labels {
-    display: none;
-  }
-
-  @media (min-width: 1024px) {
-    :root[data-experience="roast"] .rp-labels {
-      display: inline;
-    }
-  }
-
-  /* Legend: 2 columns with shared rules, 5 across from 768px, hidden from 1024px */
-  :root[data-experience="roast"] .roast-profile-legend {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    margin-top: 14px;
-    border-top: 1px solid var(--roast-line);
-  }
-
-  :root[data-experience="roast"] .roast-profile-legend > li {
-    padding: 12px 12px 12px 0;
-    border-bottom: 1px solid var(--roast-line);
-  }
-
-  :root[data-experience="roast"] .roast-profile-legend > li:nth-child(odd) {
-    border-right: 1px solid var(--roast-line);
-  }
-
-  :root[data-experience="roast"] .roast-profile-legend > li:nth-child(even) {
-    padding-left: 12px;
-  }
-
-  :root[data-experience="roast"] .roast-profile-legend > li:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-    border-right: 0;
-  }
-
-  @media (min-width: 768px) {
-    :root[data-experience="roast"] .roast-profile-legend {
-      grid-template-columns: repeat(5, 1fr);
-    }
-
-    :root[data-experience="roast"] .roast-profile-legend > li,
-    :root[data-experience="roast"] .roast-profile-legend > li:last-child:nth-child(odd) {
-      grid-column: auto;
-      padding-left: 12px;
-      border-right: 1px solid var(--roast-line);
-    }
-
-    :root[data-experience="roast"] .roast-profile-legend > li:first-child {
-      padding-left: 0;
-    }
-
-    :root[data-experience="roast"] .roast-profile-legend > li:last-child {
-      border-right: 0;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    :root[data-experience="roast"] .roast-profile-legend {
-      display: none;
-    }
-  }
-
   /* ---------- Menu board leader dots ---------- */
   /* Runs the full row behind the name and places, which mask it with the page background,
      so the dots always stop at the first word even when the places wrap */
@@ -579,29 +407,13 @@
     animation: roast-roast 1.6s cubic-bezier(0.3, 0.6, 0.2, 1) both;
   }
 
-  /* Start offsets for .roast-anim-rise and .rp-ms */
+  /* Start offsets for .roast-anim-rise */
   :root[data-experience="roast"] .roast-delay-350 {
     --delay: 350ms;
   }
 
   :root[data-experience="roast"] .roast-delay-500 {
     --delay: 500ms;
-  }
-
-  :root[data-experience="roast"] .roast-delay-1000 {
-    --delay: 1000ms;
-  }
-
-  :root[data-experience="roast"] .roast-delay-1300 {
-    --delay: 1300ms;
-  }
-
-  :root[data-experience="roast"] .roast-delay-2200 {
-    --delay: 2200ms;
-  }
-
-  :root[data-experience="roast"] .roast-delay-2500 {
-    --delay: 2500ms;
   }
 
   :root[data-experience="roast"] .roast-anim-rise {
@@ -641,12 +453,6 @@
   }
 }
 
-@keyframes roast-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
 @keyframes roast-fade {
   from {
     opacity: 0;
@@ -654,18 +460,6 @@
 
   to {
     opacity: 1;
-  }
-}
-
-@keyframes roast-pulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.8;
-  }
-
-  100% {
-    transform: scale(3.2);
-    opacity: 0;
   }
 }
 
@@ -681,13 +475,5 @@
     animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
-  }
-
-  :root[data-experience="roast"] .rp-curve {
-    stroke-dashoffset: 0;
-  }
-
-  :root[data-experience="roast"] .rp-pulse {
-    display: none;
   }
 }
