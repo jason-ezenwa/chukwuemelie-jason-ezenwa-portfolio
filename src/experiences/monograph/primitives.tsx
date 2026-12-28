@@ -11,6 +11,12 @@ export const WRAP = cn(
   "w-full max-w-[1680px] mx-auto px-(--mono-pad)",
 );
 
+/** Gap above every section, on both pages */
+export const SECTION_GAP = cn(
+  // Size and spacing
+  "pt-[clamp(56px,8vw,128px)]",
+);
+
 /** `.grid`: 12 columns. Children set their own column (full width by default via `CELL`). */
 export const GRID = cn(
   // Size and spacing
@@ -43,6 +49,19 @@ export const MONO_UP = cn(
 export const DISPLAY = cn(
   // Text
   "font-mono-sans font-stretch-125% font-bold tracking-[-0.02em] leading-[0.86]",
+);
+
+/** Running text: the one size for paragraphs and lists on both pages */
+export const BODY_TEXT = cn(
+  // Text
+  "text-[1.0625rem] leading-[1.62]",
+);
+
+/** A `BODY_TEXT` paragraph, held to a readable measure */
+export const BODY_P = cn(
+  // Size and spacing
+  "max-w-[62ch]",
+  BODY_TEXT,
 );
 
 /** Start offsets, in ms, that have a matching `.mono-d-*` class in monograph.css */

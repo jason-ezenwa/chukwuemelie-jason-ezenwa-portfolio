@@ -1,4 +1,4 @@
-import { IMPACT_STORIES, type ContributionId, type ImpactStoryId } from "@/content/impact-stories";
+import { IMPACT_STORIES, type ImpactStoryId } from "@/content/impact-stories";
 import {
   GITHUB_URL,
   LINKEDIN_URL,
@@ -73,6 +73,7 @@ export interface MonographFigure {
 
 export const IMPACT = {
   sub: "Selected outcomes, 2023–present",
+  readStories: "Read the full stories",
   count: `${new Set(IMPACT_STORIES.map((story) => story.company)).size} companies`,
   lead: {
     num: "50×",
@@ -96,52 +97,12 @@ export const IMPACT = {
   ] satisfies MonographFigure[],
 };
 
-/** Home story rows. Company, title, period and stack come from the shared story. */
-export interface MonographHomeStory {
-  /** Home-page anchor, as in the prototype */
-  anchor: string;
-  role: string;
-  points: string[];
-}
-
-export const HOME_STORIES: Record<ImpactStoryId, MonographHomeStory> = {
-  "agentic-college-applications": {
-    anchor: "scooler",
-    role: "Lead Software Engineer · United States, remote",
-    points: [
-      "Led engineering for an agentic AI platform for college applications, from build to production launch, landing 85+ PRs in 6 weeks.",
-      "Built Skye, an AI agent that guides each student’s application journey from discovery to essays and application.",
-      "Built SAT test prep with an adaptive diagnostic, AI-assisted study plans, practice drills and full-length mock exams over a 1,000+ question bank.",
-      "Led the application’s redesign and supported marketing efforts, improving UI/UX and growing the user base by 156% in 12 days.",
-    ],
-  },
-  "product-feedback": {
-    anchor: "peppermint",
-    role: "Lead Software Engineer → Fractional Head of Engineering",
-    points: [
-      "Launched a product feedback application used by companies like Kuda.",
-      "Led the design and build of Stream, an AI social listening product for X and YouTube.",
-      "Architected in-app usability tests and surveys which generated over $1,000 within 3 months.",
-    ],
-  },
-  "blue-collar-empowerment": {
-    anchor: "laborhack",
-    role: "Software Engineer",
-    points: [
-      "Built systems for artisan recruitment, home maintenance and AI-driven portfolios, generating over ₦45m in revenue.",
-      "Built an external-facing REST API that lets third-party companies outsource facility maintenance.",
-      "Improved the reliability of software deployments by 60%.",
-    ],
-  },
-  "wynk-limited": {
-    anchor: "wynk",
-    role: "Full Stack Developer",
-    points: [
-      "Contributed to a lifestyle super app, focusing on financial services.",
-      "Rebuilt the company web application in React, increasing retention by 55%.",
-      "Led technical and culture-fit assessment of new hires.",
-    ],
-  },
+/** Home-page anchor of each story, as in the prototype */
+export const HOME_STORY_ANCHORS: Record<ImpactStoryId, string> = {
+  "agentic-college-applications": "scooler",
+  "product-feedback": "peppermint",
+  "blue-collar-empowerment": "laborhack",
+  "wynk-limited": "wynk",
 };
 
 // ---------- projects ----------
@@ -331,15 +292,13 @@ export interface MonographMetric {
   cap: string;
 }
 
-export interface MonographStoryFraming<StoryId extends ImpactStoryId = ImpactStoryId> {
+export interface MonographStoryFraming {
   titleLines: string[];
   deck: string;
   /** Extra sidenote rows after Company, Role, Period and Stack */
   sidenoteExtras?: { term: string; detail: string; href?: string }[];
   metrics: MonographMetric[];
   pull: { marked: string; rest: string; caption: string };
-  /** One kicker per contribution id in the shared story; a missing one fails the type check */
-  contributionKickers: Record<ContributionId<StoryId>, string>;
   /** Contributions shown before the metrics and pull quote (default 2) */
   splitIndex?: number;
 }
@@ -353,7 +312,7 @@ export const IMPACT_STORIES_PAGE = {
   summaryKicker: "Summary",
 };
 
-export const STORY_FRAMING: { [StoryId in ImpactStoryId]: MonographStoryFraming<StoryId> } = {
+export const STORY_FRAMING: Record<ImpactStoryId, MonographStoryFraming> = {
   "agentic-college-applications": {
     titleLines: ["Agentic AI", "for College", "Applications"],
     deck: "Leading engineering on an agentic AI platform for college applications, from build to production launch: Skye, an AI agent, SAT test prep and the infrastructure underneath.",
@@ -373,13 +332,6 @@ export const STORY_FRAMING: { [StoryId in ImpactStoryId]: MonographStoryFraming<
       marked: "An AI agent",
       rest: " that guides each student from discovery to essays and application.",
       caption: "On Skye, Scooler’s AI agent",
-    },
-    contributionKickers: {
-      "skye-ai-agent": "Agents",
-      "sat-test-prep": "Learning",
-      "redesign-and-growth": "Growth",
-      "infrastructure-and-analytics": "Infrastructure",
-      "engineering-process": "Process",
     },
   },
   "product-feedback": {
@@ -413,14 +365,6 @@ export const STORY_FRAMING: { [StoryId in ImpactStoryId]: MonographStoryFraming<
       caption:
         "On the product feedback application, used by clients including Kuda",
     },
-    contributionKickers: {
-      "product-feedback-application": "Product",
-      "testers-application-development": "Adoption",
-      "stream-social-listening": "AI",
-      "performance-optimization-and-scaling": "Performance",
-      "wallet-system-implementation": "Payments",
-      "fractional-head-of-engineering": "Direction",
-    },
   },
   "blue-collar-empowerment": {
     titleLines: ["Blue-Collar", "Empowerment", "Infrastructure"],
@@ -447,12 +391,6 @@ export const STORY_FRAMING: { [StoryId in ImpactStoryId]: MonographStoryFraming<
       rest: " that generated over ₦45m in revenue.",
       caption: "On artisan recruitment, community management and home maintenance",
     },
-    contributionKickers: {
-      "artisan-recruitment-and-home-maintenance-tools": "Revenue",
-      "ai-driven-artisan-portfolio-system": "AI",
-      "facility-maintenance-rest-api": "Integrations",
-      "deployment-and-release-engineering": "Reliability",
-    },
   },
   "wynk-limited": {
     titleLines: ["Building a", "Lifestyle", "Super App and", "Web Platform"],
@@ -473,12 +411,6 @@ export const STORY_FRAMING: { [StoryId in ImpactStoryId]: MonographStoryFraming<
       marked: "A 55% increase in retention",
       rest: " from rebuilding the company’s web application in React.",
       caption: "On the web application rebuild",
-    },
-    contributionKickers: {
-      "wynk-super-app-financial-services": "Fintech",
-      "web-application-rebuild": "Retention",
-      "hiring-and-team-scaling": "Hiring",
-      documentation: "Documentation",
     },
   },
 };

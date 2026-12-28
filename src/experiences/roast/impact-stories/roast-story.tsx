@@ -7,7 +7,6 @@ import type {
 import {
   ROAST_STORIES_PAGE,
   ROAST_STORY_FRAMING,
-  getRoastContributionFraming,
 } from "@/experiences/roast/content";
 import RoastPhaseBar from "@/experiences/roast/impact-stories/roast-phase-bar";
 import { formatStoryRange } from "@/experiences/roast/roast-dates";
@@ -50,106 +49,69 @@ export const roastBackIconClassName = cn(
 
 function RoastStep({
   contribution,
-  storyId,
 }: {
   contribution: ImpactStoryContribution;
-  storyId: ImpactStory["id"];
 }) {
-  const framing = getRoastContributionFraming(storyId, contribution.id);
-
   return (
     <li
       className={cn(
         // Size and spacing
-        "gap-3.5 py-[26px] sm:gap-7",
+        "py-[26px]",
         // Border
         "border-b border-roast-line",
-        // Layout
-        "grid sm:grid-cols-[11rem_minmax(0,1fr)]",
       )}>
-      <div>
-        {framing && <RoastKicker>{framing.kicker}</RoastKicker>}
-        {framing?.metric && (
-          <span
-            className={cn(
-              // Size and spacing
-              "mt-2",
-              // Text
-              "font-roast-display text-[2.4rem] font-[250] font-stretch-90% leading-none tracking-[-.04em] [font-variation-settings:'opsz'_96]",
-              // Layout
-              "block",
-            )}>
-            {framing.metric}
-          </span>
-        )}
-        {framing?.metricCap && (
-          <span
-            className={cn(
-              // Size and spacing
-              "mt-1.5",
-              // Text
-              "font-roast-mono text-[.68rem] tracking-[.06em] text-roast-muted",
-              // Layout
-              "block",
-            )}>
-            {framing.metricCap}
-          </span>
-        )}
-      </div>
-      <div>
-        <h3
+      <h3
+        className={cn(
+          // Text
+          "font-roast-display text-[1.45rem] font-semibold font-stretch-90% leading-[1.15] tracking-[-.015em]",
+        )}>
+        {contribution.title}
+      </h3>
+      {contribution.body.map((paragraph, index) => (
+        <p
+          key={paragraph}
           className={cn(
+            // Size and spacing
+            index === 0 ? "mt-2" : "mt-[.6em]",
             // Text
-            "font-roast-display text-[1.45rem] font-semibold font-stretch-90% leading-[1.15] tracking-[-.015em]",
+            "text-roast-ink-2",
           )}>
-          {contribution.title}
-        </h3>
-        {contribution.body.map((paragraph, index) => (
-          <p
-            key={paragraph}
-            className={cn(
-              // Size and spacing
-              index === 0 ? "mt-2" : "mt-[.6em]",
-              // Text
-              "text-roast-ink-2",
-            )}>
-            {paragraph}
-          </p>
-        ))}
-        {contribution.bullets && (
-          <ul className="roast-notes mt-3">
-            {contribution.bullets.map((bullet) => (
-              <li
-                key={bullet}
-                className={cn(
-                  // Size and spacing
-                  "pb-2 pl-[18px]",
-                  // Text
-                  "leading-[1.45] text-roast-ink-2",
-                  // Layout
-                  "relative",
-                )}>
-                {bullet}
-              </li>
-            ))}
-          </ul>
-        )}
-        {contribution.links && (
-          <p
-            className={cn(
-              // Size and spacing
-              "mt-3.5 gap-x-[22px] gap-y-3",
-              // Layout
-              "flex flex-wrap",
-            )}>
-            {contribution.links.map((link) => (
-              <RoastTextLink key={link.href} href={link.href} external>
-                {link.label}
-              </RoastTextLink>
-            ))}
-          </p>
-        )}
-      </div>
+          {paragraph}
+        </p>
+      ))}
+      {contribution.bullets && (
+        <ul className="roast-notes mt-3">
+          {contribution.bullets.map((bullet) => (
+            <li
+              key={bullet}
+              className={cn(
+                // Size and spacing
+                "pb-2 pl-[18px]",
+                // Text
+                "leading-[1.45] text-roast-ink-2",
+                // Layout
+                "relative",
+              )}>
+              {bullet}
+            </li>
+          ))}
+        </ul>
+      )}
+      {contribution.links && (
+        <p
+          className={cn(
+            // Size and spacing
+            "mt-3.5 gap-x-[22px] gap-y-3",
+            // Layout
+            "flex flex-wrap",
+          )}>
+          {contribution.links.map((link) => (
+            <RoastTextLink key={link.href} href={link.href} external>
+              {link.label}
+            </RoastTextLink>
+          ))}
+        </p>
+      )}
     </li>
   );
 }
@@ -279,11 +241,7 @@ export default function RoastStory({
               "border-t border-roast-line-strong",
             )}>
             {story.contributions.map((contribution) => (
-              <RoastStep
-                key={contribution.id}
-                contribution={contribution}
-                storyId={story.id}
-              />
+              <RoastStep key={contribution.id} contribution={contribution} />
             ))}
           </ol>
         </section>

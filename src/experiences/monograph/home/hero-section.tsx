@@ -66,7 +66,7 @@ export default function HeroSection({ asOf }: { asOf: string }) {
         className={cn(
           GRID,
           // Size and spacing
-          "gap-y-7 pt-4 pb-[clamp(56px,9vw,140px)]",
+          "gap-y-7 pt-4",
         )}>
         <p
           className={cn(CELL, MONO, MONO_UP, "mono-fade text-mono-mid", motionClasses(0, 900))}>

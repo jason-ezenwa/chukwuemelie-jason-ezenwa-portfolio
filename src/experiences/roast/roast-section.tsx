@@ -8,6 +8,12 @@ export const roastWrapClassName = cn(
   "mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-10",
 );
 
+/** Serif running text of the home page: About and the impact stories */
+export const ROAST_PROSE = cn(
+  // Text
+  "text-[clamp(1.2rem,2.2vw,1.5rem)] font-[350] leading-[1.5] text-roast-ink",
+);
+
 interface RoastSectionProps {
   id?: string;
   labelledBy: string;
@@ -28,7 +34,7 @@ export function RoastSection({
       aria-labelledby={labelledBy}
       className={cn(
         // Size and spacing
-        "scroll-mt-16 py-[72px] lg:py-28",
+        "scroll-mt-16 py-12 lg:py-[72px]",
         alt && [
           // Border
           "border-y border-roast-line",
@@ -79,7 +85,7 @@ export function RoastSectionHead({
     <div
       className={cn(
         // Size and spacing
-        "mb-10 gap-3.5 lg:mb-16",
+        "mb-7 gap-3.5 lg:mb-10",
         // Layout
         "flex flex-col",
       )}>

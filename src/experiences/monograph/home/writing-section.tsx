@@ -2,6 +2,7 @@ import { cn } from "@/lib/utils";
 import { WRITING } from "@/experiences/monograph/content";
 import { SECTION } from "@/experiences/monograph/home/section";
 import {
+  BODY_TEXT,
   CELL,
   GRID,
   MONO,
@@ -72,7 +73,8 @@ export default function WritingSection() {
                       // Size and spacing
                       "max-w-[60ch] mt-2",
                       // Text
-                      "text-[0.95rem] font-normal tracking-normal text-mono-mid group-hover:text-inherit group-focus-visible:text-inherit",
+                      BODY_TEXT,
+                      "font-normal tracking-normal text-mono-mid group-hover:text-inherit group-focus-visible:text-inherit",
                       // Layout
                       "block",
                     )}>

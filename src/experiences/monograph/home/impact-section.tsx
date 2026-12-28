@@ -1,21 +1,20 @@
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { IMPACT_STORIES, type ImpactStory } from "@/content/impact-stories";
 import {
-  HOME_STORIES,
+  HOME_STORY_ANCHORS,
   IMPACT,
   type MonographFigure,
 } from "@/experiences/monograph/content";
-import { formatPeriod } from "@/experiences/monograph/format";
 import { SECTION } from "@/experiences/monograph/home/section";
 import {
+  BODY_P,
   CELL,
-  DISPLAY,
   GRID,
   MONO,
   SectionHead,
   TextLink,
 } from "@/experiences/monograph/primitives";
-import { PointList } from "@/experiences/monograph/point-list";
 
 const FIG_NUM = cn(
   "mono-fig-num",
@@ -52,71 +51,32 @@ function Figure({ figure }: { figure: MonographFigure }) {
   );
 }
 
-function StoryRow({ story }: { story: ImpactStory }) {
-  const home = HOME_STORIES[story.id];
-
+/** One story in a few sentences, with the company name linking to it in full */
+function StorySummary({ story }: { story: ImpactStory }) {
   return (
-    <article
-      id={home.anchor}
+    <p
+      id={HOME_STORY_ANCHORS[story.id]}
       className={cn(
-        GRID,
+        CELL,
+        BODY_P,
         // Size and spacing
-        "gap-y-[18px] pt-[clamp(24px,3vw,40px)] pb-[clamp(36px,5vw,64px)]",
-        // Border
-        "border-b border-mono-rule",
+        "scroll-mt-[76px]",
         // Layout
-        "scroll-mt-[60px]",
+        "lg:col-span-6",
       )}>
-      <p
+      {story.homeSummary.before}{" "}
+      <Link
+        href={`/impact-stories#${story.id}`}
         className={cn(
-          CELL,
-          MONO,
-          // Size and spacing
-          "gap-3",
-          // Layout
-          "flex justify-between lg:col-[1/span_2] lg:flex-col lg:justify-start",
-        )}>
-        <span className="shrink-0 whitespace-nowrap">{formatPeriod(story.roles)}</span>
-        <span className="text-right text-mono-mid lg:text-left">{story.stack.join(", ")}</span>
-      </p>
-      <h3
-        className={cn(
-          CELL,
-          DISPLAY,
           // Text
-          "text-[clamp(2.6rem,10vw,9.5rem)] leading-[0.84] tracking-[-0.045em]",
-          // Layout
-          "lg:col-[3/-1]",
+          "font-semibold underline decoration-1 underline-offset-[0.2em]",
+          // Effects and interactive states
+          "hover:decoration-2",
         )}>
         {story.company}
-      </h3>
-      <div className={cn(CELL, "lg:col-[3/span_4]")}>
-        <h3
-          className={cn(
-            // Size and spacing
-            "max-w-[22ch]",
-            // Text
-            "text-[clamp(1.2rem,1.7vw,1.6rem)] font-semibold tracking-[-0.015em] leading-[1.15]",
-          )}>
-          {story.title}
-        </h3>
-        <p className={cn(MONO, "mt-2.5 text-mono-mid")}>{home.role}</p>
-      </div>
-      <div className={cn(CELL, "lg:col-[7/span_6]")}>
-        <PointList points={home.points} />
-        <p
-          className={cn(
-            // Size and spacing
-            "mt-4",
-            // Text
-            "font-mono-code text-[12px] font-medium",
-          )}>
-          <TextLink href={`/impact-stories#${story.id}`} internal arrow="→">
-            Read the story
-          </TextLink>
-        </p>
-      </div>
-    </article>
+      </Link>
+      {story.homeSummary.after}
+    </p>
   );
 }
 
@@ -130,7 +90,31 @@ export default function ImpactSection() {
         count={IMPACT.count}
       />
 
-      <div className={cn(GRID, "gap-y-10 items-end")}>
+      <div className={cn(GRID, "gap-y-7 lg:gap-y-10")}>
+        {IMPACT_STORIES.map((story) => (
+          <StorySummary key={story.id} story={story} />
+        ))}
+      </div>
+      <p
+        className={cn(
+          // Size and spacing
+          "mt-7 lg:mt-10",
+          // Text
+          "font-mono-code text-[12px] font-medium",
+        )}>
+        <TextLink href="/impact-stories" internal arrow="→">
+          {IMPACT.readStories}
+        </TextLink>
+      </p>
+
+      <div
+        className={cn(
+          GRID,
+          // Size and spacing
+          "gap-y-10 mt-[clamp(56px,8vw,112px)]",
+          // Layout
+          "items-end",
+        )}>
         <div className={cn(CELL, "lg:col-[1/span_6]")}>
           <span
             className={cn(
@@ -155,18 +139,6 @@ export default function ImpactSection() {
             <Figure key={figure.num} figure={figure} />
           ))}
         </div>
-      </div>
-
-      <div
-        className={cn(
-          // Size and spacing
-          "mt-[clamp(64px,9vw,140px)]",
-          // Border
-          "border-t border-mono-ink",
-        )}>
-        {IMPACT_STORIES.map((story) => (
-          <StoryRow key={story.id} story={story} />
-        ))}
       </div>
     </section>
   );

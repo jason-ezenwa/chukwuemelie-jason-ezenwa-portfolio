@@ -14,15 +14,15 @@ export default function RoastContact({ asOf }: { asOf: string }) {
       className={cn(
         roastWrapClassName,
         // Size and spacing
-        "scroll-mt-16 pt-[88px] pb-[calc(96px+env(safe-area-inset-bottom))]",
+        "scroll-mt-16 pb-[calc(96px+env(safe-area-inset-bottom))]",
         // Layout
         "relative",
       )}>
       <hr
         className={cn(
           "roast-copper",
-          // Size and spacing
-          "mb-14 h-px",
+          // Size and spacing: overlaps the bottom border of an `alt` section above
+          "-mt-px mb-12 h-px lg:mb-[72px]",
           // Border
           "border-0",
         )}

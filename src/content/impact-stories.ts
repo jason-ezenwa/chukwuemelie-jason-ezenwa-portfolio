@@ -24,16 +24,16 @@ export interface ImpactStoryLink {
   href: string;
 }
 
-export interface ImpactStoryContribution<ContributionId extends string = string> {
-  /** kebab-case, used as the key for per-experience framing */
-  id: ContributionId;
+export interface ImpactStoryContribution {
+  /** kebab-case, unique within its story */
+  id: string;
   title: string;
   body: string[];
   bullets?: string[];
   links?: ImpactStoryLink[];
 }
 
-interface ImpactStoryDefinition<Id extends string, ContributionId extends string> {
+interface ImpactStoryDefinition<Id extends string> {
   /** Also the DOM anchor on `/impact-stories` */
   id: Id;
   company: string;
@@ -45,14 +45,14 @@ interface ImpactStoryDefinition<Id extends string, ContributionId extends string
   stack: string[];
   /** Paragraphs */
   overview: string[];
-  contributions: ImpactStoryContribution<ContributionId>[];
+  contributions: ImpactStoryContribution[];
   impactSummary: string[];
+  /** The story in a few sentences, read as `before company after` */
+  homeSummary: { before: string; after: string };
 }
 
-/** Keeps each story's id and contribution ids as literal types, so framing can be checked against them */
-function defineStory<const Id extends string, const ContributionId extends string>(
-  story: ImpactStoryDefinition<Id, ContributionId>,
-) {
+/** Keeps each story's id as a literal type, so framing can be checked against it */
+function defineStory<const Id extends string>(story: ImpactStoryDefinition<Id>) {
   return story;
 }
 
@@ -123,6 +123,11 @@ const SCOOLER_AI = defineStory({
     "Led the redesign that grew the user base 156% in 12 days",
     "Shipped SAT test prep over a 1,000+ question bank",
   ],
+  homeSummary: {
+    before: "I led engineering at",
+    after:
+      ", taking an AI platform for college applications from build to launch with 85+ PRs in 6 weeks. I built Skye, the AI agent that guides students from discovery to application. Post launch, I led the platform’s redesign.",
+  },
 });
 
 const PEPPERMINT = defineStory({
@@ -194,6 +199,11 @@ const PEPPERMINT = defineStory({
     "Made data-intensive operations 50x faster through query optimizations and caching",
     "Transitioned to Fractional Head of Engineering in January 2026",
   ],
+  homeSummary: {
+    before: "At",
+    after:
+      " I went from Lead Software Engineer to Fractional Head of Engineering. I launched a product feedback app used by companies like Kuda, and led the design and build of Stream, an AI social listening product.",
+  },
 });
 
 const LABORHACK = defineStory({
@@ -260,6 +270,11 @@ const LABORHACK = defineStory({
     "Built an external-facing REST API that lets third-party companies outsource facility maintenance",
     "Improved the reliability of software deployments by 60%",
   ],
+  homeSummary: {
+    before: "At",
+    after:
+      " I was a Software Engineer, helping launch three product lines. One connects 1,000+ homeowners with skilled labor, and an AI portfolio builder helps 5,000+ artisans present their work.",
+  },
 });
 
 const WYNK = defineStory({
@@ -309,6 +324,11 @@ const WYNK = defineStory({
     "Rebuilt the company web application in React, increasing retention by 55%",
     "Led technical and culture-fit assessment of new hires",
   ],
+  homeSummary: {
+    before: "I started as a Full Stack Developer at",
+    after:
+      ", working on the financial services in its super app. I also rebuilt the web app in React and helped hire 4 people.",
+  },
 });
 
 /** Display order. Adding a story here extends `ImpactStoryId`, so every experience must frame it. */
@@ -318,12 +338,6 @@ type StoryDefinition = (typeof STORY_DEFINITIONS)[number];
 
 export type ImpactStoryId = StoryDefinition["id"];
 
-/** Contribution ids of one story, e.g. `ContributionId<"product-feedback">` */
-export type ContributionId<StoryId extends ImpactStoryId> = Extract<
-  StoryDefinition,
-  { id: StoryId }
->["contributions"][number]["id"];
-
-export type ImpactStory = ImpactStoryDefinition<ImpactStoryId, string>;
+export type ImpactStory = ImpactStoryDefinition<ImpactStoryId>;
 
 export const IMPACT_STORIES: ImpactStory[] = [...STORY_DEFINITIONS];

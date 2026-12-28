@@ -5,6 +5,7 @@ import { ProjectVideo } from "@/experiences/project-video";
 import { useSpecimenFont } from "@/experiences/use-specimen-font";
 import { SECTION } from "@/experiences/monograph/home/section";
 import {
+  BODY_TEXT,
   CELL,
   GRID,
   MONO,
@@ -73,7 +74,7 @@ function ProjectCard({ project }: { project: MonographProject }) {
           )}>
           {project.name}
         </h3>
-        <p className="max-w-[38ch]">{project.blurb}</p>
+        <p className={cn(BODY_TEXT, "max-w-[38ch]")}>{project.blurb}</p>
         <p className={cn(MONO, "mt-3.5 text-mono-mid")}>{project.tags}</p>
         <p
           className={cn(
