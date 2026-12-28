@@ -22,7 +22,7 @@ export default function RoastContact({ asOf }: { asOf: string }) {
         className={cn(
           "roast-copper",
           // Size and spacing: overlaps the bottom border of an `alt` section above
-          "-mt-px mb-12 h-px lg:mb-[72px]",
+          "-mt-px mb-(--roast-section-pad) h-px",
           // Border
           "border-0",
         )}

@@ -22,6 +22,8 @@
   --roast-btn-bg: #e8d5b9;
   --roast-btn-ink: #17110e;
   --roast-shadow: 0 1px 0 rgba(0, 0, 0, 0.4), 0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  /* Half the gap between sections: each one pads its own side of the edge */
+  --roast-section-pad: 64px;
   color-scheme: dark;
 
   /* Experience switcher */
@@ -31,6 +33,12 @@
   --xp-on-bg: var(--roast-btn-bg);
   --xp-on-fg: var(--roast-btn-ink);
   --xp-font: var(--roast-font-mono);
+}
+
+@media (min-width: 1024px) {
+  :root[data-experience="roast"] {
+    --roast-section-pad: 88px;
+  }
 }
 
 @media (prefers-color-scheme: light) {

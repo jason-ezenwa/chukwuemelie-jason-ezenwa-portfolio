@@ -13,7 +13,7 @@ export default function RoastHero() {
       className={cn(
         roastWrapClassName,
         // Size and spacing
-        "pt-9 pb-12 lg:pb-[72px]",
+        "pt-9 pb-(--roast-section-pad)",
       )}>
       <h1
         id="hero-name"

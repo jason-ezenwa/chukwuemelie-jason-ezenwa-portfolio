@@ -34,7 +34,7 @@ export function RoastSection({
       aria-labelledby={labelledBy}
       className={cn(
         // Size and spacing
-        "scroll-mt-16 py-12 lg:py-[72px]",
+        "scroll-mt-16 py-(--roast-section-pad)",
         alt && [
           // Border
           "border-y border-roast-line",
@@ -85,7 +85,7 @@ export function RoastSectionHead({
     <div
       className={cn(
         // Size and spacing
-        "mb-7 gap-3.5 lg:mb-10",
+        "mb-9 gap-3.5 lg:mb-12",
         // Layout
         "flex flex-col",
       )}>

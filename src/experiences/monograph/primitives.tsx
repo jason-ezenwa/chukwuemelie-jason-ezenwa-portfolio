@@ -14,7 +14,7 @@ export const WRAP = cn(
 /** Gap above every section, on both pages */
 export const SECTION_GAP = cn(
   // Size and spacing
-  "pt-[clamp(56px,8vw,128px)]",
+  "pt-[clamp(80px,8vw,128px)]",
 );
 
 /** `.grid`: 12 columns. Children set their own column (full width by default via `CELL`). */

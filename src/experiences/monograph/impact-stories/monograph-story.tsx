@@ -98,7 +98,7 @@ export default function MonographStory({ story }: { story: ImpactStory }) {
       aria-labelledby={titleId}
       className={cn(
         // Size and spacing
-        "pt-[clamp(56px,8vw,120px)]",
+        "pt-[clamp(80px,8vw,120px)]",
         // Layout
         "scroll-mt-[53px]",
       )}>

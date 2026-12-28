@@ -26,7 +26,7 @@ export default function RoastImpactStories({ asOf }: { asOf: string }) {
         canonicalPath="/impact-stories"
         themeColor={ROAST_THEME_COLOR}
       />
-      <div className="roast-anim-fade pb-12 lg:pb-[72px]">
+      <div className="roast-anim-fade pb-(--roast-section-pad)">
         <div className={cn(roastWrapClassName, "pt-7")}>
           <div
             className={cn(
