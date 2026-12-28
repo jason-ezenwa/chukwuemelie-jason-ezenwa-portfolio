@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 import { IMPACT_STORIES } from "@/content/impact-stories";
 import SiteHead from "@/experiences/site-head";
 import { ROAST_STORIES_PAGE } from "@/experiences/roast/content";
+import RoastStoryCard from "@/experiences/roast/impact-stories/roast-story-card";
 import RoastStory, {
   roastBackIconClassName,
   roastBackLinkClassName,
@@ -12,7 +13,6 @@ import RoastStory, {
 import { RoastArrowLeftIcon } from "@/experiences/roast/roast-icons";
 import { RoastKicker } from "@/experiences/roast/roast-kicker";
 import RoastLayout from "@/experiences/roast/roast-layout";
-import RoastNextCard from "@/experiences/roast/roast-next-card";
 import { RoastSplit, roastWrapClassName } from "@/experiences/roast/roast-section";
 import { ROAST_THEME_COLOR } from "@/experiences/roast/roast-theme-color";
 
@@ -84,7 +84,7 @@ export default function RoastImpactStories({ asOf }: { asOf: string }) {
                 "grid md:grid-cols-2 xl:grid-cols-4",
               )}>
               {IMPACT_STORIES.map((story) => (
-                <RoastNextCard key={story.id} story={story} />
+                <RoastStoryCard key={story.id} story={story} />
               ))}
             </div>
           </nav>
@@ -96,7 +96,6 @@ export default function RoastImpactStories({ asOf }: { asOf: string }) {
             story={story}
             index={index}
             total={IMPACT_STORIES.length}
-            next={IMPACT_STORIES[index + 1]}
             asOf={asOf}
           />
         ))}

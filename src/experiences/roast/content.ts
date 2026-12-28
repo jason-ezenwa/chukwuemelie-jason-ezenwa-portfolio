@@ -342,7 +342,6 @@ export const ROAST_STORIES_PAGE = {
   indexKicker: "The lots",
   overviewKicker: "Overview",
   brewHeading: "How it was brewed",
-  nextKicker: "Next lot",
   viewLot: "View lot",
   backToTop: "Back to all lots",
 };

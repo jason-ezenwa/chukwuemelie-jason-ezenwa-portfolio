@@ -54,7 +54,7 @@ export default function RoastWriting() {
                 // Size and spacing
                 "mt-3.5",
                 // Text
-                "font-roast-display text-[clamp(1.9rem,3.6vw,2.7rem)] font-bold font-stretch-84% leading-none tracking-[-.025em]",
+                "font-roast-display text-[clamp(1.9rem,3.6vw,2.7rem)] font-semibold font-stretch-84% leading-none tracking-[-.01em] lg:font-bold lg:tracking-[-.025em]",
                 // Effects and interactive states
                 "transition-colors duration-200 group-hover/feature:text-roast-accent-ink",
               )}>

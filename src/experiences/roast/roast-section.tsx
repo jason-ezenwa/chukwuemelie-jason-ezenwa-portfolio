@@ -61,7 +61,7 @@ export function RoastSplit({
       <span
         className={cn(
           // Text
-          "font-[250] font-stretch-100% text-roast-ink-2",
+          "font-[250] font-stretch-100% text-roast-ink-2 max-lg:tracking-[-.03em]",
           thinClassName,
         )}>
         {heading.thin}
@@ -95,7 +95,7 @@ export function RoastSectionHead({
           // Size and spacing
           "lg:max-w-[16ch]",
           // Text
-          "font-roast-display text-[clamp(2.2rem,6.4vw,4.4rem)] font-bold font-stretch-82% leading-[.95] tracking-[-.03em] [font-variation-settings:'opsz'_96]",
+          "font-roast-display text-[clamp(2.2rem,6.4vw,4.4rem)] font-semibold font-stretch-82% leading-[.95] tracking-[-.01em] lg:font-bold lg:tracking-[-.03em] [font-variation-settings:'opsz'_96]",
         )}>
         <RoastSplit heading={heading} />
       </h2>

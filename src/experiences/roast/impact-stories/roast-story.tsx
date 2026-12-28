@@ -12,7 +12,6 @@ import RoastPhaseBar from "@/experiences/roast/impact-stories/roast-phase-bar";
 import { formatStoryRange } from "@/experiences/roast/roast-dates";
 import { RoastArrowLeftIcon } from "@/experiences/roast/roast-icons";
 import { RoastKicker } from "@/experiences/roast/roast-kicker";
-import RoastNextCard from "@/experiences/roast/roast-next-card";
 import { RoastSplit, roastWrapClassName } from "@/experiences/roast/roast-section";
 import { RoastTextLink } from "@/experiences/roast/roast-text-link";
 import RoastYieldStrip from "@/experiences/roast/roast-yield-strip";
@@ -22,7 +21,7 @@ export const roastStoryTitleClassName = cn(
   // Size and spacing
   "mt-9 max-w-[14ch]",
   // Text
-  "font-roast-display text-[clamp(2.6rem,8.6vw,7.2rem)] font-semibold font-stretch-76% leading-[.9] tracking-[-.035em] [font-variation-settings:'opsz'_96]",
+  "font-roast-display text-[clamp(2.6rem,8.6vw,7.2rem)] font-semibold font-stretch-76% leading-[.9] tracking-[-.01em] lg:tracking-[-.035em] [font-variation-settings:'opsz'_96]",
 );
 
 export const roastStoryThinClassName = cn(
@@ -56,7 +55,7 @@ function RoastStep({
     <li
       className={cn(
         // Size and spacing
-        "py-[26px]",
+        "py-[26px] first:pt-0",
         // Border
         "border-b border-roast-line",
       )}>
@@ -120,7 +119,6 @@ interface RoastStoryProps {
   story: ImpactStory;
   index: number;
   total: number;
-  next?: ImpactStory;
   asOf: string;
 }
 
@@ -129,7 +127,6 @@ export default function RoastStory({
   story,
   index,
   total,
-  next,
   asOf,
 }: RoastStoryProps) {
   const framing = ROAST_STORY_FRAMING[story.id];
@@ -143,7 +140,7 @@ export default function RoastStory({
       className={cn(
         roastWrapClassName,
         // Size and spacing
-        "scroll-mt-16 pt-24 lg:pt-28",
+        "scroll-mt-16 pt-[calc(var(--roast-section-pad)*2)]",
       )}>
       <div
         className={cn(
@@ -229,7 +226,7 @@ export default function RoastStory({
             id={brewId}
             className={cn(
               // Text
-              "font-roast-display text-[clamp(1.8rem,4vw,2.6rem)] font-bold font-stretch-84% leading-none tracking-[-.025em]",
+              "font-roast-display text-[clamp(1.8rem,4vw,2.6rem)] font-semibold font-stretch-84% leading-none tracking-[-.01em] lg:font-bold lg:tracking-[-.025em]",
             )}>
             {ROAST_STORIES_PAGE.brewHeading}
           </p>
@@ -237,8 +234,6 @@ export default function RoastStory({
             className={cn(
               // Size and spacing
               "mt-7",
-              // Border
-              "border-t border-roast-line-strong",
             )}>
             {story.contributions.map((contribution) => (
               <RoastStep key={contribution.id} contribution={contribution} />
@@ -247,34 +242,18 @@ export default function RoastStory({
         </section>
       </div>
 
-      <nav
-        aria-label={next ? "Next impact story" : "All impact stories"}
-        className={cn(
-          // Size and spacing
-          "mt-24 pt-[18px]",
-          // Border
-          "border-t border-roast-line-strong",
-        )}>
-        {next ? (
-          <>
-            <RoastKicker>{ROAST_STORIES_PAGE.nextKicker}</RoastKicker>
-            <div
-              className={cn(
-                // Size and spacing
-                "mt-[22px] gap-5",
-                // Layout
-                "grid lg:grid-cols-3",
-              )}>
-              <RoastNextCard story={next} />
-            </div>
-          </>
-        ) : (
-          <Link href="/impact-stories#lots" className={roastBackLinkClassName}>
-            <RoastArrowLeftIcon className={roastBackIconClassName} />
-            {ROAST_STORIES_PAGE.backToTop}
-          </Link>
-        )}
-      </nav>
+      {index === total - 1 && (
+        <Link
+          href="/impact-stories#lots"
+          className={cn(
+            roastBackLinkClassName,
+            // Size and spacing
+            "mt-11",
+          )}>
+          <RoastArrowLeftIcon className={roastBackIconClassName} />
+          {ROAST_STORIES_PAGE.backToTop}
+        </Link>
+      )}
     </section>
   );
 }

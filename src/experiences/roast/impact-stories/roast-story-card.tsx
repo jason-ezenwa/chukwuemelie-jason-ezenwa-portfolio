@@ -13,7 +13,7 @@ import {
 import { RoastTextLinkLabel } from "@/experiences/roast/roast-text-link";
 
 /** Compact lot label that links to a story on `/impact-stories`. */
-export default function RoastNextCard({ story }: { story: ImpactStory }) {
+export default function RoastStoryCard({ story }: { story: ImpactStory }) {
   const framing = ROAST_STORY_FRAMING[story.id];
 
   return (

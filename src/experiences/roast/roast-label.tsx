@@ -98,7 +98,7 @@ export function RoastLotName({
       <span
         className={cn(
           // Text
-          "font-roast-display text-[clamp(2.2rem,5vw,2.9rem)] font-bold font-stretch-78% leading-[.95] tracking-[-.03em] [font-variation-settings:'opsz'_96]",
+          "font-roast-display text-[clamp(2.2rem,5vw,2.9rem)] font-semibold font-stretch-78% leading-[.95] tracking-[-.01em] lg:font-bold lg:tracking-[-.03em] [font-variation-settings:'opsz'_96]",
           // Layout
           "block",
         )}>
