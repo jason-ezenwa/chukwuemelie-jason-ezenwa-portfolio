@@ -22,11 +22,11 @@ export default function RoastYieldStrip({
         <li key={`${item.num}-${item.what}`} className="flex flex-col">
           <span
             className={cn(
-              // Text
-              "font-roast-display font-[250] font-stretch-90% leading-none tracking-[-.04em] text-roast-ink [font-variation-settings:'opsz'_96]",
+              // Text: the size comes first, because tailwind-merge drops a leading set before it
               variant === "summary"
                 ? "text-[clamp(2.4rem,4vw,3.25rem)]"
                 : "text-[clamp(2.4rem,6vw,4rem)]",
+              "font-roast-display font-[250] font-stretch-90% leading-none tracking-[-.04em] text-roast-ink [font-variation-settings:'opsz'_96]",
               // Layout
               "block",
             )}>

@@ -84,21 +84,17 @@ export function RoastLabelFoot({
 /** Origin (big condensed display) and title (serif) of a lot */
 export function RoastLotName({
   as: Component = "h3",
-  id,
   origin,
   title,
   className,
 }: {
   as?: ElementType;
-  id?: string;
   origin: string;
   title: string;
   className?: string;
 }) {
   return (
-    <Component
-      id={id}
-      className={className}>
+    <Component className={className}>
       <span
         className={cn(
           // Text

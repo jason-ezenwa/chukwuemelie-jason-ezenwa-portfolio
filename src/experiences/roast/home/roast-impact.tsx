@@ -15,7 +15,10 @@ function RoastStorySummary({ story }: { story: ImpactStory }) {
 
   return (
     <p
+      id={`lot-${story.id}`}
       className={cn(
+        // Size and spacing
+        "scroll-mt-[88px]",
         // Text
         "font-roast-display text-[clamp(1.44rem,2.9vw,2.25rem)] font-light font-stretch-92% leading-[1.25] tracking-[-.02em] text-pretty",
       )}>
