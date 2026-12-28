@@ -1,7 +1,6 @@
 import { cn } from "@/lib/utils";
 import { ROAST_HERO } from "@/experiences/roast/content";
 import RoastButton from "@/experiences/roast/roast-button";
-import RoastProfile from "@/experiences/roast/home/roast-profile";
 import { roastWrapClassName } from "@/experiences/roast/roast-section";
 import { useFitName } from "@/experiences/roast/use-fit-name";
 
@@ -84,8 +83,6 @@ export default function RoastHero() {
           </RoastButton>
         </div>
       </div>
-
-      <RoastProfile />
     </section>
   );
 }
