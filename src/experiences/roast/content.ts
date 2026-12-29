@@ -335,7 +335,7 @@ export const ROAST_CONTACT = {
 // ---------------------------------------------------------------------------
 
 export const ROAST_STORIES_PAGE = {
-  heading: { strong: "Roasted in production,", thin: "labelled honestly." } satisfies RoastSplitHeading,
+  heading: { strong: "Roasted in production,", thin: "proven in the cup." } satisfies RoastSplitHeading,
   lede: "Each role, read like a bag label: where it came from, how it was processed, how long it roasted, and what it yielded.",
   back: "Back to all lots",
   backHref: "/#impact",
