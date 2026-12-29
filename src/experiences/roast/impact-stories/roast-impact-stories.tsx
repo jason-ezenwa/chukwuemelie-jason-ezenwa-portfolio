@@ -51,7 +51,7 @@ export default function RoastImpactStories({ asOf }: { asOf: string }) {
               "roast-anim-rise-fast",
               roastStoryTitleClassName,
               // Wider than a single story title so the heading breaks in two
-              "max-w-[24ch]",
+              "lg:max-w-[24ch]",
             )}>
             <RoastSplit
               heading={ROAST_STORIES_PAGE.heading}

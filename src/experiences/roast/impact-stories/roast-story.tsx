@@ -19,9 +19,9 @@ import RoastYieldStrip from "@/experiences/roast/roast-yield-strip";
 /** Large condensed title shared by the page h1 and each story h2 */
 export const roastStoryTitleClassName = cn(
   // Size and spacing
-  "mt-9 max-w-[14ch]",
+  "mt-9 lg:max-w-[14ch]",
   // Text
-  "font-roast-display text-[clamp(2.6rem,8.6vw,7.2rem)] font-semibold font-stretch-76% leading-[.9] tracking-[-.01em] lg:tracking-[-.035em] [font-variation-settings:'opsz'_96]",
+  "font-roast-display text-[clamp(2.6rem,8.6vw,7.2rem)] font-semibold font-stretch-76% leading-[.9] tracking-[-.01em] lg:tracking-[-.035em] text-balance [font-variation-settings:'opsz'_96]",
 );
 
 export const roastStoryThinClassName = cn(
