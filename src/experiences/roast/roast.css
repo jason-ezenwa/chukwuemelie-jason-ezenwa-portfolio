@@ -9,8 +9,7 @@
   --roast-surface: #211914;
   --roast-surface-2: #2a1f19;
   --roast-ink: #f1e6d6;
-  --roast-ink-2: #d3c1a8;
-  --roast-muted: #9a8e84;
+  --roast-muted: #d3c1a8;
   --roast-line: rgba(232, 213, 185, 0.11);
   --roast-line-strong: rgba(232, 213, 185, 0.24);
   --roast-accent: #c47a3a;
@@ -28,7 +27,7 @@
 
   /* Experience switcher */
   --xp-bg: var(--roast-surface);
-  --xp-fg: var(--roast-ink-2);
+  --xp-fg: var(--roast-muted);
   --xp-line: var(--roast-line-strong);
   --xp-on-bg: var(--roast-btn-bg);
   --xp-on-fg: var(--roast-btn-ink);
@@ -49,8 +48,7 @@
     --roast-surface: #f8f3eb;
     --roast-surface-2: #e8d5b9;
     --roast-ink: #1c1410;
-    --roast-ink-2: #44362c;
-    --roast-muted: #6c6056;
+    --roast-muted: #44362c;
     --roast-line: rgba(28, 20, 16, 0.11);
     --roast-line-strong: rgba(28, 20, 16, 0.26);
     --roast-accent: #a65e25;
@@ -73,8 +71,7 @@
   --roast-surface: #f8f3eb;
   --roast-surface-2: #e8d5b9;
   --roast-ink: #1c1410;
-  --roast-ink-2: #44362c;
-  --roast-muted: #6c6056;
+  --roast-muted: #44362c;
   --roast-line: rgba(28, 20, 16, 0.11);
   --roast-line-strong: rgba(28, 20, 16, 0.26);
   --roast-accent: #a65e25;
@@ -96,7 +93,6 @@
   --color-roast-surface: var(--roast-surface);
   --color-roast-surface-2: var(--roast-surface-2);
   --color-roast-ink: var(--roast-ink);
-  --color-roast-ink-2: var(--roast-ink-2);
   --color-roast-muted: var(--roast-muted);
   --color-roast-line: var(--roast-line);
   --color-roast-line-strong: var(--roast-line-strong);
@@ -426,7 +422,7 @@
 @keyframes roast-roast {
   from {
     font-weight: 260;
-    color: var(--roast-ink-2);
+    color: var(--roast-muted);
   }
 
   to {

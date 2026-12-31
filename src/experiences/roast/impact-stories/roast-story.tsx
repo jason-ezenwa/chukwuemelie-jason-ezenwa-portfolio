@@ -73,7 +73,7 @@ function RoastStep({
             // Size and spacing
             index === 0 ? "mt-2" : "mt-[.6em]",
             // Text
-            "text-roast-ink-2",
+            "text-roast-ink",
           )}>
           {paragraph}
         </p>
@@ -87,7 +87,7 @@ function RoastStep({
                 // Size and spacing
                 "pb-2 pl-[18px]",
                 // Text
-                "leading-[1.45] text-roast-ink-2",
+                "leading-[1.45] text-roast-ink",
                 // Layout
                 "relative",
               )}>
@@ -198,8 +198,7 @@ export default function RoastStory({
                 // Size and spacing
                 paragraphIndex > 0 && "mt-[1em]",
                 // Text
-                "text-[clamp(1.15rem,2vw,1.35rem)] font-[350] leading-[1.55]",
-                paragraphIndex === 0 ? "text-roast-ink" : "text-roast-ink-2",
+                "text-[clamp(1.15rem,2vw,1.35rem)] font-[350] leading-[1.55] text-roast-ink",
               )}>
               {paragraph}
             </p>
