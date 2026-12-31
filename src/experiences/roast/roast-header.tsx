@@ -104,6 +104,8 @@ export default function RoastHeader() {
             // Layout
             "absolute inset-x-0 top-16 lg:static lg:block",
             isMenuOpen ? "block" : "hidden",
+            // Effects and interactive states
+            "transition-[background-color,border-color] duration-350 ease-[ease]",
           )}>
           <ul className="grid lg:flex lg:gap-[26px]">
             {ROAST_NAV.map((item) => {
