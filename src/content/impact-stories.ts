@@ -71,7 +71,6 @@ const SCOOLER_AI = defineStory({
     "AWS",
     "Terraform",
     "Docker",
-    "PostHog",
   ],
   overview: [
     "Scooler AI is an agentic AI platform that helps students through college applications. As Lead Software Engineer, I led engineering from build to production launch, landing 85+ PRs in 6 weeks, and owned the platform's infrastructure, analytics and engineering process.",
