@@ -103,7 +103,7 @@ function RoastProjectCard({ project }: { project: RoastProject }) {
             // Size and spacing
             "mt-3 max-w-[48ch]",
             // Text
-            "text-roast-ink",
+            "text-roast-muted",
           )}>
           {project.description}
         </p>
