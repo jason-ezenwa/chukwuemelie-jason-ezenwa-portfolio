@@ -73,7 +73,7 @@ function RoastStep({
             // Size and spacing
             index === 0 ? "mt-2" : "mt-[.6em]",
             // Text
-            "text-roast-ink",
+            "text-roast-muted",
           )}>
           {paragraph}
         </p>
@@ -87,7 +87,7 @@ function RoastStep({
                 // Size and spacing
                 "pb-2 pl-[18px]",
                 // Text
-                "leading-[1.45] text-roast-ink",
+                "leading-[1.45] text-roast-muted",
                 // Layout
                 "relative",
               )}>
