@@ -34,16 +34,18 @@ export default function RoastHeader() {
   }, [isMenuOpen]);
 
   return (
+    // Safari tints the area above the page from this background, and stops updating it
+    // when the header has a backdrop-filter. Keep it opaque and unblurred.
     <header
       className={cn(
         // Border
         "border-b border-roast-line",
         // Background
-        "bg-roast-bg-glass",
+        "bg-roast-bg",
         // Layout
         "sticky top-0 z-50",
         // Effects and interactive states
-        "backdrop-blur-[12px] backdrop-saturate-[1.2]",
+        "transition-[background-color,border-color] duration-350 ease-[ease]",
       )}>
       <div
         className={cn(

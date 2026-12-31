@@ -5,7 +5,6 @@
 :root[data-experience="roast"] {
   --roast-bg: #17110e;
   --roast-bg-2: #1c1511;
-  --roast-bg-glass: rgba(23, 17, 14, 0.84);
   --roast-surface: #211914;
   --roast-surface-2: #2a1f19;
   --roast-ink: #f1e6d6;
@@ -45,7 +44,6 @@
   :root[data-experience="roast"]:not([data-theme="dark"]) {
     --roast-bg: #f3ece1;
     --roast-bg-2: #ede3d4;
-    --roast-bg-glass: rgba(243, 236, 225, 0.86);
     --roast-surface: #f8f3eb;
     --roast-surface-2: #e8d5b9;
     --roast-ink: #1c1410;
@@ -69,7 +67,6 @@
 :root[data-experience="roast"][data-theme="light"] {
   --roast-bg: #f3ece1;
   --roast-bg-2: #ede3d4;
-  --roast-bg-glass: rgba(243, 236, 225, 0.86);
   --roast-surface: #f8f3eb;
   --roast-surface-2: #e8d5b9;
   --roast-ink: #1c1410;
@@ -92,7 +89,6 @@
 @theme inline {
   --color-roast-bg: var(--roast-bg);
   --color-roast-bg-2: var(--roast-bg-2);
-  --color-roast-bg-glass: var(--roast-bg-glass);
   --color-roast-surface: var(--roast-surface);
   --color-roast-surface-2: var(--roast-surface-2);
   --color-roast-ink: var(--roast-ink);
