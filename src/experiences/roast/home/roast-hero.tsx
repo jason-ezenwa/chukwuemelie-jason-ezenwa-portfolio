@@ -39,7 +39,7 @@ export default function RoastHero() {
             // Size and spacing
             "mt-[.08em]",
             // Text
-            "text-[clamp(2.1rem,9.2vw,7rem)] font-extralight font-stretch-100% tracking-[-.03em] text-roast-ink-2 [font-variation-settings:'opsz'_96]",
+            "text-[clamp(2.1rem,9.2vw,7rem)] font-extralight font-stretch-100% tracking-[-.03em] text-roast-muted [font-variation-settings:'opsz'_96]",
             // Layout
             "block",
           )}>
@@ -54,10 +54,10 @@ export default function RoastHero() {
             // Size and spacing
             "max-w-[44ch]",
             // Text
-            "text-[clamp(1.3rem,2.6vw,2.1rem)] font-[350] leading-[1.45] text-roast-ink-2",
+            "text-[clamp(1.3rem,2.6vw,2.1rem)] font-[350] leading-[1.45] text-roast-ink",
           )}>
           {ROAST_HERO.lede.before}
-          <em className="not-italic text-roast-ink">{ROAST_HERO.lede.em}</em>
+          <em className="not-italic text-roast-accent-ink">{ROAST_HERO.lede.em}</em>
           {ROAST_HERO.lede.after}
         </p>
         <div

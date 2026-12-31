@@ -50,7 +50,7 @@ export default function RoastYieldStrip({
               // Size and spacing
               "mt-2.5",
               // Text
-              "text-[.98rem] leading-[1.35] text-roast-ink-2",
+              "text-[.98rem] leading-[1.35] text-roast-muted",
               // Layout
               "block",
             )}>

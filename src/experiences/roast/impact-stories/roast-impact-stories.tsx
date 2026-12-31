@@ -63,7 +63,7 @@ export default function RoastImpactStories({ asOf }: { asOf: string }) {
               // Size and spacing
               "mt-6 max-w-[70ch]",
               // Text
-              "text-[1.1rem] text-roast-ink-2",
+              "text-[1.1rem] text-roast-ink",
             )}>
             {ROAST_STORIES_PAGE.lede}
           </p>
@@ -96,7 +96,6 @@ export default function RoastImpactStories({ asOf }: { asOf: string }) {
             story={story}
             index={index}
             total={IMPACT_STORIES.length}
-            asOf={asOf}
           />
         ))}
       </div>

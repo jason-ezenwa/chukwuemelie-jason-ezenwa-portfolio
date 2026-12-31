@@ -9,8 +9,7 @@
   --roast-surface: #211914;
   --roast-surface-2: #2a1f19;
   --roast-ink: #f1e6d6;
-  --roast-ink-2: #d3c1a8;
-  --roast-muted: #9a8e84;
+  --roast-muted: #d3c1a8;
   --roast-line: rgba(232, 213, 185, 0.11);
   --roast-line-strong: rgba(232, 213, 185, 0.24);
   --roast-accent: #c47a3a;
@@ -28,7 +27,7 @@
 
   /* Experience switcher */
   --xp-bg: var(--roast-surface);
-  --xp-fg: var(--roast-ink-2);
+  --xp-fg: var(--roast-muted);
   --xp-line: var(--roast-line-strong);
   --xp-on-bg: var(--roast-btn-bg);
   --xp-on-fg: var(--roast-btn-ink);
@@ -49,8 +48,7 @@
     --roast-surface: #f8f3eb;
     --roast-surface-2: #e8d5b9;
     --roast-ink: #1c1410;
-    --roast-ink-2: #44362c;
-    --roast-muted: #6c6056;
+    --roast-muted: #44362c;
     --roast-line: rgba(28, 20, 16, 0.11);
     --roast-line-strong: rgba(28, 20, 16, 0.26);
     --roast-accent: #a65e25;
@@ -73,8 +71,7 @@
   --roast-surface: #f8f3eb;
   --roast-surface-2: #e8d5b9;
   --roast-ink: #1c1410;
-  --roast-ink-2: #44362c;
-  --roast-muted: #6c6056;
+  --roast-muted: #44362c;
   --roast-line: rgba(28, 20, 16, 0.11);
   --roast-line-strong: rgba(28, 20, 16, 0.26);
   --roast-accent: #a65e25;
@@ -96,7 +93,6 @@
   --color-roast-surface: var(--roast-surface);
   --color-roast-surface-2: var(--roast-surface-2);
   --color-roast-ink: var(--roast-ink);
-  --color-roast-ink-2: var(--roast-ink-2);
   --color-roast-muted: var(--roast-muted);
   --color-roast-line: var(--roast-line);
   --color-roast-line-strong: var(--roast-line-strong);
@@ -348,54 +344,6 @@
     border-bottom: 1px dotted var(--roast-line-strong);
   }
 
-  /* ---------- Phase bar ---------- */
-  /* Phase bar: a <meter> filling the current phase in copper from the right over the hatched earlier ones */
-  :root[data-experience="roast"] .roast-phase-meter {
-    appearance: none;
-    direction: rtl;
-    background: repeating-linear-gradient(
-      135deg,
-      var(--roast-surface-2) 0 6px,
-      var(--roast-surface) 6px 12px
-    );
-  }
-
-  :root[data-experience="roast"] .roast-phase-meter::-webkit-meter-inner-element {
-    display: flex;
-    height: 100%;
-  }
-
-  :root[data-experience="roast"] .roast-phase-meter::-webkit-meter-bar {
-    height: 100%;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-  }
-
-  :root[data-experience="roast"] .roast-phase-meter::-webkit-meter-optimum-value,
-  :root[data-experience="roast"] .roast-phase-meter::-webkit-meter-suboptimum-value,
-  :root[data-experience="roast"] .roast-phase-meter::-webkit-meter-even-less-good-value {
-    border-left: 1px solid var(--roast-line-strong);
-    background: linear-gradient(90deg, var(--roast-cu-1), var(--roast-cu-2) 55%, var(--roast-cu-4));
-  }
-
-  :root[data-experience="roast"] .roast-phase-meter::-moz-meter-bar {
-    border-left: 1px solid var(--roast-line-strong);
-    background: linear-gradient(90deg, var(--roast-cu-1), var(--roast-cu-2) 55%, var(--roast-cu-4));
-  }
-
-  :root[data-experience="roast"] .roast-phase-hatch-sm {
-    background: repeating-linear-gradient(
-      135deg,
-      var(--roast-surface-2) 0 3px,
-      var(--roast-surface) 3px 6px
-    );
-  }
-
-  :root[data-experience="roast"] .roast-phase-copper-sm {
-    background: linear-gradient(90deg, var(--roast-cu-2), var(--roast-cu-4));
-  }
-
   /* ---------- Animations ---------- */
   :root[data-experience="roast"] .roast-anim-roast {
     animation: roast-roast 1.6s cubic-bezier(0.3, 0.6, 0.2, 1) both;
@@ -426,7 +374,7 @@
 @keyframes roast-roast {
   from {
     font-weight: 260;
-    color: var(--roast-ink-2);
+    color: var(--roast-muted);
   }
 
   to {

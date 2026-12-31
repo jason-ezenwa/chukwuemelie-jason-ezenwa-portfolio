@@ -47,7 +47,7 @@ export default function RoastContact({ asOf }: { asOf: string }) {
                 // Size and spacing
                 "mt-[.08em]",
                 // Text
-                "text-[.62em] font-extralight font-stretch-100% leading-[.95] text-roast-ink-2",
+                "text-[.62em] font-extralight font-stretch-100% leading-[.95] text-roast-muted",
                 // Layout
                 "block",
               )}>

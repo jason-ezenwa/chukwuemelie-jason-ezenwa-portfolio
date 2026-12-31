@@ -8,7 +8,6 @@ import {
   ROAST_STORIES_PAGE,
   ROAST_STORY_FRAMING,
 } from "@/experiences/roast/content";
-import RoastPhaseBar from "@/experiences/roast/impact-stories/roast-phase-bar";
 import { formatStoryRange } from "@/experiences/roast/roast-dates";
 import { RoastArrowLeftIcon } from "@/experiences/roast/roast-icons";
 import { RoastKicker } from "@/experiences/roast/roast-kicker";
@@ -73,7 +72,7 @@ function RoastStep({
             // Size and spacing
             index === 0 ? "mt-2" : "mt-[.6em]",
             // Text
-            "text-roast-ink-2",
+            "text-roast-muted",
           )}>
           {paragraph}
         </p>
@@ -87,7 +86,7 @@ function RoastStep({
                 // Size and spacing
                 "pb-2 pl-[18px]",
                 // Text
-                "leading-[1.45] text-roast-ink-2",
+                "leading-[1.45] text-roast-muted",
                 // Layout
                 "relative",
               )}>
@@ -119,7 +118,6 @@ interface RoastStoryProps {
   story: ImpactStory;
   index: number;
   total: number;
-  asOf: string;
 }
 
 /** One full story: header, yield strip, overview and contributions */
@@ -127,7 +125,6 @@ export default function RoastStory({
   story,
   index,
   total,
-  asOf,
 }: RoastStoryProps) {
   const framing = ROAST_STORY_FRAMING[story.id];
   const headingId = `${story.id}-title`;
@@ -178,10 +175,6 @@ export default function RoastStory({
 
       <RoastYieldStrip items={framing.yield} className="mt-11" />
 
-      {story.roles.length > 1 && framing.phaseNames && (
-        <RoastPhaseBar story={story} phaseNames={framing.phaseNames} asOf={asOf} />
-      )}
-
       <div
         className={cn(
           // Size and spacing
@@ -198,8 +191,7 @@ export default function RoastStory({
                 // Size and spacing
                 paragraphIndex > 0 && "mt-[1em]",
                 // Text
-                "text-[clamp(1.15rem,2vw,1.35rem)] font-[350] leading-[1.55]",
-                paragraphIndex === 0 ? "text-roast-ink" : "text-roast-ink-2",
+                "text-[clamp(1.15rem,2vw,1.35rem)] font-[350] leading-[1.55] text-roast-ink",
               )}>
               {paragraph}
             </p>

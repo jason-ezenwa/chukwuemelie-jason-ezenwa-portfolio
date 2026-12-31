@@ -85,7 +85,7 @@ export default function RoastHeader() {
                 // Size and spacing
                 "mt-1.5",
                 // Text
-                "font-roast-mono text-[.62rem] font-normal tracking-[.04em] text-roast-ink-2",
+                "font-roast-mono text-[.62rem] font-normal tracking-[.04em] text-roast-muted",
                 // Layout
                 "block",
               )}>
@@ -126,7 +126,7 @@ export default function RoastHeader() {
                       "py-3.5 lg:py-1.5",
                       // Text
                       "font-roast-display text-[1.35rem] font-medium font-stretch-90% no-underline",
-                      "lg:font-roast-mono lg:text-[.72rem] lg:font-medium lg:font-stretch-100% lg:uppercase lg:tracking-[.12em] lg:text-roast-ink-2",
+                      "lg:font-roast-mono lg:text-[.72rem] lg:font-medium lg:font-stretch-100% lg:uppercase lg:tracking-[.12em] lg:text-roast-muted",
                       "aria-[current=page]:text-roast-accent-ink lg:aria-[current=page]:text-roast-accent-ink",
                       // Border
                       "border-b border-roast-line lg:border-0",

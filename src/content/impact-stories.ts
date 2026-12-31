@@ -39,7 +39,7 @@ interface ImpactStoryDefinition<Id extends string> {
   company: string;
   companyUrl: string;
   title: string;
-  /** More than one entry drives the role phases */
+  /** Oldest first */
   roles: ImpactStoryRole[];
   location?: string;
   stack: string[];
@@ -109,11 +109,8 @@ const SCOOLER_AI = defineStory({
     {
       id: "engineering-process",
       title: "Engineering Process",
-      body: ["Established engineering processes:"],
-      bullets: [
-        "Automated AI code-quality reviews",
-        "Architecture decision records (ADRs)",
-        "Multi-agent workflows",
+      body: [
+        "Established engineering processes, including automated AI code-quality reviews, architecture decision records (ADRs) and multi-agent workflows.",
       ],
     },
   ],
