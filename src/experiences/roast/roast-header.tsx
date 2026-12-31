@@ -34,6 +34,10 @@ export default function RoastHeader() {
   }, [isMenuOpen]);
 
   return (
+    // Safari tints the area above the page from this background, and stops updating it
+    // when the header itself has a backdrop-filter. Keep the blur on ::before, and the
+    // background at 75% opacity or more so Safari reads it as the solid page colour. At 90%,
+    // the header text stays above 4.5:1 over any content.
     <header
       className={cn(
         // Border
@@ -43,7 +47,8 @@ export default function RoastHeader() {
         // Layout
         "sticky top-0 z-50",
         // Effects and interactive states
-        "backdrop-blur-[12px] backdrop-saturate-[1.2]",
+        "before:absolute before:inset-0 before:-z-10 before:backdrop-blur-[12px] before:backdrop-saturate-[1.2]",
+        "transition-[background-color,border-color] duration-350 ease-[ease]",
       )}>
       <div
         className={cn(
@@ -80,7 +85,7 @@ export default function RoastHeader() {
                 // Size and spacing
                 "mt-1.5",
                 // Text
-                "font-roast-mono text-[.62rem] font-normal tracking-[.04em] text-roast-muted",
+                "font-roast-mono text-[.62rem] font-normal tracking-[.04em] text-roast-ink-2",
                 // Layout
                 "block",
               )}>
@@ -102,6 +107,8 @@ export default function RoastHeader() {
             // Layout
             "absolute inset-x-0 top-16 lg:static lg:block",
             isMenuOpen ? "block" : "hidden",
+            // Effects and interactive states
+            "transition-[background-color,border-color] duration-350 ease-[ease]",
           )}>
           <ul className="grid lg:flex lg:gap-[26px]">
             {ROAST_NAV.map((item) => {
