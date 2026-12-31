@@ -96,7 +96,6 @@ export default function RoastImpactStories({ asOf }: { asOf: string }) {
             story={story}
             index={index}
             total={IMPACT_STORIES.length}
-            asOf={asOf}
           />
         ))}
       </div>

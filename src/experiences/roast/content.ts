@@ -357,8 +357,6 @@ export interface RoastStoryFraming {
   /** Headline result on the story's lot label */
   yieldLine: string;
   yield: RoastYieldItem[];
-  /** One roast-phase name per role; the phase bar only shows with more than one role */
-  phaseNames?: string[];
   pullQuote: { text: string; bold: string };
 }
 
@@ -386,7 +384,6 @@ export const ROAST_STORY_FRAMING: Record<ImpactStoryId, RoastStoryFraming> = {
       { num: "$1,000", sup: "+", what: "organic revenue within 3 months", kicker: "Usability tests" },
       { num: "Kuda", what: "among the clients gathering feedback", kicker: "Adoption" },
     ],
-    phaseNames: ["Maillard", "Development"],
     pullQuote: {
       text: "A product feedback application that gives companies like Kuda",
       bold: "evidence to build from.",

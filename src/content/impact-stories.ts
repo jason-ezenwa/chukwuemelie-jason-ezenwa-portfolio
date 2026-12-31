@@ -39,7 +39,7 @@ interface ImpactStoryDefinition<Id extends string> {
   company: string;
   companyUrl: string;
   title: string;
-  /** More than one entry drives the role phases */
+  /** Oldest first */
   roles: ImpactStoryRole[];
   location?: string;
   stack: string[];
