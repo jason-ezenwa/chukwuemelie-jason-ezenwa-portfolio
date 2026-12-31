@@ -71,7 +71,7 @@ export const ROAST_HERO = {
   lede: {
     before: "I turn complex business problems into ",
     em: "reliable, revenue-generating products",
-    after: " — with TypeScript, React and Node.js, from system design to DevOps.",
+    after: ".",
   },
   primaryCta: {
     label: "Read the Peppermint story",
