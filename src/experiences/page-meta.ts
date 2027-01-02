@@ -17,7 +17,7 @@ export const PAGE_META: Record<PublicPath, PageMeta> = {
   "/": {
     title: `${SITE_NAME} | Full Stack Software Engineer`,
     description:
-      "Full Stack Engineer with 3+ years' experience turning complex business problems into reliable, revenue-generating products with TypeScript, React and Node.js.",
+      "Full Stack Engineer with 3+ years' experience turning business problems into reliable, revenue-generating products with TypeScript, React and Node.js.",
     image: {
       src: "/images/og-home.png",
       alt: "Chukwuemelie Jason Obumse, Full Stack Software Engineer. I turn complex business problems into reliable, revenue-generating products.",
@@ -29,7 +29,7 @@ export const PAGE_META: Record<PublicPath, PageMeta> = {
       "How Chukwuemelie Obumse built products at Scooler AI, Peppermint, LaborHack and Wynk: the problems, the engineering and the results.",
     image: {
       src: "/images/og-impact-stories.png",
-      alt: "Impact stories by Chukwuemelie Jason Obumse: Scooler AI, Peppermint, LaborHack and Wynk.",
+      alt: "Impact stories by Chukwuemelie Obumse: Scooler AI, Peppermint, LaborHack and Wynk.",
     },
   },
 };
