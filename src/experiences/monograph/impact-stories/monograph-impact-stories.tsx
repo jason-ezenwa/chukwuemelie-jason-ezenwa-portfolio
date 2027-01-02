@@ -14,12 +14,9 @@ import {
   motionClasses,
 } from "@/experiences/monograph/primitives";
 
-const PAGE_TITLE = "Impact Stories | Chukwuemelie Obumse";
-
 export default function MonographImpactStories({ asOf }: { asOf: string }) {
   return (
     <MonographLayout
-      title={PAGE_TITLE}
       canonicalPath="/impact-stories"
       asOf={asOf}>
       <article aria-labelledby="cs-title" className={WRAP}>

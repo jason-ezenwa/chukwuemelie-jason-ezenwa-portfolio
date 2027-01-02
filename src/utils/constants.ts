@@ -5,6 +5,8 @@ export const LINKEDIN_URL = "https://www.linkedin.com/in/chukwuemelie-obumse/";
 
 export const GITHUB_URL = "https://github.com/jason-ezenwa";
 
+export const MEDIUM_URL = "https://medium.com/@chukwuemelie-ezenwa";
+
 export const EMAIL_ADDRESS = "chukwuemelie.ezenwa@gmail.com";
 
 export const EMAIL_URL = `mailto:${EMAIL_ADDRESS}`;
