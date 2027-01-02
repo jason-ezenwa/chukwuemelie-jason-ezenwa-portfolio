@@ -16,13 +16,10 @@ import RoastLayout from "@/experiences/roast/roast-layout";
 import { RoastSplit, roastWrapClassName } from "@/experiences/roast/roast-section";
 import { ROAST_THEME_COLOR } from "@/experiences/roast/roast-theme-color";
 
-const PAGE_TITLE = "Impact Stories | Chukwuemelie Obumse";
-
 export default function RoastImpactStories({ asOf }: { asOf: string }) {
   return (
     <RoastLayout asOf={asOf}>
       <SiteHead
-        title={PAGE_TITLE}
         canonicalPath="/impact-stories"
         themeColor={ROAST_THEME_COLOR}
       />

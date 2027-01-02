@@ -19,7 +19,7 @@ export const PUBLIC_PATHS = ["/", "/impact-stories"] as const;
 
 export type PublicPath = (typeof PUBLIC_PATHS)[number];
 
-export const SITE_URL = "https://jason-ezenwa.vercel.app";
+export const SITE_URL = "https://ezenwa.chukwuemelie.com";
 
 export function isExperience(value: unknown): value is Experience {
   return (

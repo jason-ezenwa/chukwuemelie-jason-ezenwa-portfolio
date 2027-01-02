@@ -1,41 +1,26 @@
 import Head from "next/head";
 import { SITE_URL, type PublicPath } from "@/experiences/experience";
-
-const DEFAULT_TITLE = "Chukwuemelie Obumse | Software Engineer";
-
-const DEFAULT_DESCRIPTION =
-  "Chukwuemelie Obumse | Full Stack Software Engineer with 3+ years of experience. Specialized in backend development and frontend development, experienced in system design, DevOps and database management. Adept at crafting clean and testable code, to develop and seamlessly integrate secure RESTful and GraphQL API paradigms, with frontend mobile and web applications. Skilled in integrating data analytics tools to support informed business decisions.";
-
-const SOCIAL_TITLE = "Chukwuemelie Obumse | Full Stack Software Engineer";
-
-const SOCIAL_DESCRIPTION =
-  "Portfolio website for Chukwuemelie Obumse | Full Stack Software Engineer";
-
-const SOCIAL_IMAGE = `${SITE_URL}/favicon.ico`;
+import {
+  HOME_STRUCTURED_DATA,
+  PAGE_META,
+  SITE_NAME,
+  SOCIAL_IMAGE_SIZE,
+} from "@/experiences/page-meta";
 
 interface SiteHeadProps {
-  title?: string;
-  description?: string;
   canonicalPath: PublicPath;
   /** Page background per mode, emitted as `media`-qualified `theme-color` metas */
   themeColor: { light: string; dark: string };
 }
 
-export default function SiteHead({
-  title = DEFAULT_TITLE,
-  description = DEFAULT_DESCRIPTION,
-  canonicalPath,
-  themeColor,
-}: SiteHeadProps) {
+export default function SiteHead({ canonicalPath, themeColor }: SiteHeadProps) {
+  const { title, description, image } = PAGE_META[canonicalPath];
   const canonicalUrl = `${SITE_URL}${canonicalPath}`;
+  const imageUrl = `${SITE_URL}${image.src}`;
 
   return (
     <Head>
       <title>{title}</title>
-      <meta
-        name="keywords"
-        content="jason-ezenwa, Chukwuemelie Obumse, Software Engineer, Full Stack developer, React developer, Node.js developer, Python developer, backend engineer"
-      />
       <meta name="description" content={description} />
       <link rel="icon" type="image/ico" href="/favicon.ico" />
       <link rel="canonical" href={canonicalUrl} />
@@ -53,19 +38,31 @@ export default function SiteHead({
         content={themeColor.dark}
       />
 
-      {/* Open Graph / Facebook */}
+      {/* Open Graph */}
       <meta property="og:type" content="website" />
+      <meta property="og:site_name" content={SITE_NAME} />
       <meta property="og:url" content={canonicalUrl} />
-      <meta property="og:title" content={SOCIAL_TITLE} />
-      <meta property="og:description" content={SOCIAL_DESCRIPTION} />
-      <meta property="og:image" content={SOCIAL_IMAGE} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:image" content={imageUrl} />
+      <meta property="og:image:type" content="image/png" />
+      <meta property="og:image:width" content={String(SOCIAL_IMAGE_SIZE.width)} />
+      <meta property="og:image:height" content={String(SOCIAL_IMAGE_SIZE.height)} />
+      <meta property="og:image:alt" content={image.alt} />
 
       {/* Twitter */}
-      <meta property="twitter:card" content="summary_large_image" />
-      <meta property="twitter:url" content={canonicalUrl} />
-      <meta property="twitter:title" content={SOCIAL_TITLE} />
-      <meta property="twitter:description" content={SOCIAL_DESCRIPTION} />
-      <meta property="twitter:image" content={SOCIAL_IMAGE} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={imageUrl} />
+      <meta name="twitter:image:alt" content={image.alt} />
+
+      {canonicalPath === "/" && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: HOME_STRUCTURED_DATA }}
+        />
+      )}
     </Head>
   );
 }
